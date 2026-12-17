@@ -58,14 +58,23 @@ http://127.0.0.1:8000/admin. Логин и пароль задаются в `bac
 Временное: логотип OWHAP вырезан из превью тестовой Steam-страницы (`tools/src/owhap_logo_cut.png`),
 логотип и кей-арт будут заменены финальными.
 
-## Выкладка на VPS (позже)
+## Выкладка на VPS
 
-- Nuxt: `npm run build` в `frontend/`, затем `node .output/server/index.mjs` (pm2 или systemd).
-  Переменные: `NUXT_PUBLIC_SITE_URL=https://домен`, `NUXT_API_ORIGIN=http://127.0.0.1:8000`.
-- Laravel: PHP-FPM 8.3+, `APP_ENV=production`, `APP_DEBUG=false`, MySQL или SQLite, SMTP почты студии,
-  `FRONTEND_URL=https://домен`, воркер `php artisan queue:work` через systemd.
-- nginx: `/` на Nuxt; `/admin`, `/livewire`, `/filament`, `/css`, `/js`, `/fonts` на Laravel (public/);
-  `/api` и `/storage` Nuxt проксирует сам, но их можно отдать nginx напрямую.
+Сервер: Ubuntu 26.04, 217.180.3.30, домен grabsgames.fun. Вход только по SSH-ключу
+(`~/.ssh/grabsgames_vps`, псевдоним `grabsgames` в `~/.ssh/config`), пароль отключён.
+
+```
+bash tools/deploy.sh            # обычная выкладка: собрать Nuxt здесь, залить бэкенд (git HEAD) и сборку, миграции, перезапуск
+bash tools/deploy.sh --media    # плюс арт, видео и пресс-киты из backend/storage/app/public
+```
+
+Выкладывается только закоммиченный код бэкенда. На сервере:
+- `/var/www/grabsgames` (пользователь `grabs`): `backend/` (Laravel, SQLite в `database/database.sqlite`), `frontend/.output` (Nuxt);
+- nginx `deploy/nginx-grabsgames.conf`: страницы отдаёт Nuxt, `/api`, `/admin`, `/livewire`, `/storage` отдаёт Laravel;
+- сервисы `grabsgames-web` (Nuxt) и `grabsgames-queue` (очередь писем), пул PHP-FPM `grabsgames`;
+- секреты только в `/var/www/grabsgames/backend/.env` на сервере (шаблон `deploy/env.production`).
+
+Контент, загруженный через админку на сервере, живёт только там: `--media` его не стирает, но и не скачивает.
 
 ## Проверки
 
