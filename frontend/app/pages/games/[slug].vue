@@ -1,0 +1,446 @@
+<script setup lang="ts">
+import type { GameFull } from '~/types/api'
+
+const route = useRoute()
+const { t } = useI18n()
+const localePath = useLocalePath()
+const config = useRuntimeConfig()
+const slug = computed(() => String(route.params.slug))
+
+const { data: game, error } = await useApi<{ data: GameFull }>(() => `/api/games/${slug.value}`, { key: `game-${slug.value}` })
+if (error.value || !game.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Game not found', fatal: true })
+}
+
+const g = computed(() => game.value!.data)
+const { data: site } = await useSite()
+const others = computed(() => (site.value?.games || []).filter(o => o.slug !== slug.value))
+const isNight = computed(() => g.value.theme === 'night')
+
+useSeoMeta({
+  title: () => g.value.title,
+  description: () => g.value.summary || g.value.tagline || '',
+  ogTitle: () => g.value.title,
+  ogDescription: () => g.value.tagline || '',
+  ogImage: () => (g.value.cover ? `${config.public.siteUrl}${g.value.cover}` : `${config.public.siteUrl}/media/share/default.jpg`),
+})
+
+useHead(() => ({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'VideoGame',
+      'name': g.value.title,
+      'description': g.value.summary,
+      'genre': g.value.genre,
+      'gamePlatform': g.value.platforms,
+      'image': g.value.cover ? `${config.public.siteUrl}${g.value.cover}` : undefined,
+      'author': { '@type': 'Organization', 'name': "Grab's Games" },
+      'publisher': g.value.publisher ? { '@type': 'Organization', 'name': g.value.publisher } : undefined,
+      'url': `${config.public.siteUrl}${localePath(`/games/${g.value.slug}`)}`,
+    }),
+  }],
+}))
+</script>
+
+<template>
+  <div :data-theme="g.theme" class="game-page">
+    <!-- HERO -->
+    <section class="ghero grain" aria-labelledby="game-title">
+      <HeroParallax v-if="isNight" />
+      <div v-else class="absolute inset-0" aria-hidden="true">
+        <img :src="g.heroImage || g.cover || ''" alt="" class="ghero__img size-full object-cover" fetchpriority="high">
+      </div>
+      <div class="ghero__shade" :class="{ 'is-light': !isNight }" aria-hidden="true" />
+      <div class="speed-lines ghero__lines" style="--sx: 75%; --sy: 35%" aria-hidden="true" />
+
+      <div class="container-gg relative z-10 flex min-h-[92dvh] flex-col justify-end pb-20 pt-32">
+        <NuxtLink v-reveal :to="localePath('/') + '#games'" class="label-caps mb-8 inline-flex items-center gap-2 self-start text-cream/80 hover:text-cream">
+          <Icon name="lucide:arrow-left" aria-hidden="true" />
+          {{ t('game.back') }}
+        </NuxtLink>
+
+        <h1 id="game-title" class="sr-only">
+          {{ g.title }}
+        </h1>
+        <img v-if="g.logo" v-reveal="1" :src="g.logo" :alt="g.title" class="ghero__logo">
+
+        <div v-reveal="2" class="mt-6 flex flex-wrap items-center gap-3">
+          <span v-if="g.release" class="tag"><span>{{ t('games.release') }}: {{ g.release }}</span></span>
+          <span v-if="g.genre" class="label-caps text-cream/85">{{ g.genre }}</span>
+          <span v-if="g.publisher" class="label-caps text-cream/60">· {{ t('games.publisher', { name: g.publisher }) }}</span>
+        </div>
+
+        <p v-if="g.tagline" v-reveal="3" class="mt-5 max-w-[46ch] text-xl font-semibold text-cream md:text-2xl">
+          {{ g.tagline }}
+        </p>
+
+        <div v-reveal="4" class="mt-9 flex flex-wrap gap-5">
+          <UiButton v-if="g.links.steam" :href="g.links.steam" size="lg" icon-left="simple-icons:steam">
+            {{ t('games.wishlist') }}
+          </UiButton>
+          <UiButton v-else to="#follow" size="lg" icon-left="lucide:bell">
+            {{ t('games.subscribe') }}
+          </UiButton>
+          <UiButton v-if="g.links.itch" :href="g.links.itch" variant="gold" size="lg" icon-left="simple-icons:itchdotio">
+            {{ t('games.demo') }}
+          </UiButton>
+          <UiButton v-if="g.links.discord" :href="g.links.discord" variant="ghost" size="lg" icon-left="simple-icons:discord">
+            {{ t('games.discord') }}
+          </UiButton>
+        </div>
+        <p v-if="!g.links.steam" v-reveal="5" class="label-caps mt-5 inline-flex items-center gap-2 text-cream/70">
+          <Icon name="simple-icons:steam" aria-hidden="true" />
+          {{ t('games.steamSoon') }}
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section-gap" aria-labelledby="about-game">
+      <div class="container-gg grid items-center gap-12 md:grid-cols-[1fr_1.15fr] md:gap-16">
+        <div>
+          <SectionHeading id="about-game" index="01" :kicker="g.genre || ''" :title="t('game.about')" />
+          <p v-if="g.summary" v-reveal="2" class="mt-8 text-lg leading-relaxed text-cream/90 md:text-xl">
+            {{ g.summary }}
+          </p>
+          <p v-if="g.description" v-reveal="3" class="mt-5 leading-relaxed text-cream/75">
+            {{ g.description }}
+          </p>
+        </div>
+        <div v-if="g.heroVideo" v-reveal="1" class="media-frame aspect-video">
+          <LoopVideo :src="g.heroVideo" :poster="g.cover" :label="g.title" />
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES (zig-zag) -->
+    <section v-if="g.features.length" class="features cut-top section-gap" aria-labelledby="features-title">
+      <div class="container-gg relative pt-10">
+        <SectionHeading id="features-title" index="02" :kicker="g.title" :title="t('game.features')" />
+        <ol class="mt-16 flex flex-col gap-20 md:gap-28">
+          <li v-for="(f, i) in g.features" :key="i" class="feature" :class="{ 'is-flip': i % 2 === 1 }">
+            <div v-reveal class="feature__media media-frame">
+              <LoopVideo v-if="isVideo(f.media)" :src="f.media!" :label="f.title || ''" />
+              <img v-else-if="f.media" :src="f.media" :alt="f.title || ''" loading="lazy" class="size-full object-cover">
+            </div>
+            <div class="feature__text">
+              <span v-reveal class="feature__num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+              <h3 v-reveal="1" class="text-2xl font-black uppercase md:text-3xl">
+                {{ f.title }}
+              </h3>
+              <p v-reveal="2" class="mt-4 max-w-[52ch] text-lg leading-relaxed text-cream/80">
+                {{ f.text }}
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS: gods or disciplines -->
+    <section v-if="g.highlights.length" class="section-gap" aria-labelledby="hl-title">
+      <div class="container-gg">
+        <SectionHeading id="hl-title" index="03" :kicker="g.title" :title="g.highlightsTitle || ''" />
+        <ul class="hl-grid mt-14" :class="{ 'has-images': g.highlights.some(h => h.image) }">
+          <li v-for="(h, i) in g.highlights" :key="i" v-reveal="i % 4" class="hl shake-hover">
+            <div v-if="h.image" class="hl__img">
+              <img :src="h.image" :alt="h.name || ''" loading="lazy" class="size-full object-cover">
+            </div>
+            <div class="hl__body">
+              <span class="hl__index" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+              <p class="hl__name">
+                {{ h.name }}
+              </p>
+              <p v-if="h.note" class="mt-1 text-sm text-cream/70">
+                {{ h.note }}
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- LOOPS -->
+    <section v-if="g.loops.length" class="section-gap pt-0" aria-labelledby="loops-title">
+      <div class="container-gg">
+        <SectionHeading id="loops-title" index="04" :title="t('game.loops')" />
+        <div class="loops mt-12">
+          <figure v-for="(l, i) in g.loops" :key="l.src" v-reveal="i" class="loop">
+            <div class="media-frame aspect-video">
+              <LoopVideo :src="l.src" :poster="l.poster" :label="l.caption || g.title" />
+            </div>
+            <figcaption v-if="l.caption" class="label-caps mt-3 text-cream/75">
+              {{ l.caption }}
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section v-if="g.screenshots.length" class="section-gap pt-0" aria-labelledby="gallery-title">
+      <div class="container-gg">
+        <SectionHeading id="gallery-title" index="05" :title="t('game.gallery')" />
+        <div class="mt-12">
+          <ScreenshotGallery :images="g.screenshots" :title="g.title" />
+        </div>
+      </div>
+    </section>
+
+    <!-- FACTS + PRESS KIT -->
+    <section class="facts-wrap cut-diagonal section-gap" aria-labelledby="facts-title">
+      <div class="container-gg grid gap-12 py-8 md:grid-cols-[1.2fr_1fr] md:gap-16">
+        <div>
+          <SectionHeading id="facts-title" index="06" :title="t('game.facts')" />
+          <dl class="mt-10 divide-y divide-line-soft border-y border-line-soft">
+            <div v-for="(f, i) in g.facts" :key="i" v-reveal="i % 3" class="grid grid-cols-[minmax(8rem,0.7fr)_1fr] gap-4 py-4">
+              <dt class="label-caps pt-0.5 text-muted">
+                {{ f.label }}
+              </dt>
+              <dd class="font-semibold">
+                {{ f.value }}
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <div v-if="g.presskit" v-reveal="1" class="panel panel-gold self-start p-7 md:p-9">
+          <Icon name="lucide:package-open" class="size-10 text-[var(--accent-2)]" aria-hidden="true" />
+          <h3 class="mt-4 text-2xl font-black uppercase">
+            {{ t('game.presskit') }}
+          </h3>
+          <p class="mt-3 text-cream/80">
+            {{ t('game.presskitText') }}
+          </p>
+          <div class="mt-7">
+            <UiButton :href="g.presskit" variant="gold" icon-left="lucide:download">
+              {{ t('game.download') }}
+            </UiButton>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOLLOW -->
+    <section id="follow" class="section-gap" aria-labelledby="follow-title">
+      <div class="container-gg grid items-center gap-10 md:grid-cols-[1fr_1.1fr]">
+        <div>
+          <p class="label-caps mb-3 text-[var(--accent-2)]">
+            {{ t('subscribe.kicker') }}
+          </p>
+          <h2 id="follow-title" class="display-lg">
+            {{ t('game.follow') }}
+          </h2>
+          <p class="mt-4 max-w-[42ch] text-lg text-cream/80">
+            {{ t('subscribe.text') }}
+          </p>
+        </div>
+        <div class="panel p-6 md:p-8">
+          <SubscribeForm :source="g.slug" />
+        </div>
+      </div>
+    </section>
+
+    <!-- OTHER GAMES -->
+    <section v-if="others.length" class="section-gap pt-0" aria-labelledby="other-title">
+      <div class="container-gg">
+        <SectionHeading id="other-title" :title="t('game.other')" />
+        <div class="mt-12 grid gap-10 md:grid-cols-12">
+          <div v-for="o in others" :key="o.slug" class="md:col-span-7">
+            <GameCard :game="o" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.game-page {
+  background: var(--page);
+}
+
+.ghero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ghero__img {
+  animation: kenburns 24s ease-in-out infinite alternate;
+}
+
+@keyframes kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+}
+
+.ghero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(15, 16, 28, 0.8) 0%, rgba(15, 16, 28, 0.35) 45%, rgba(15, 16, 28, 0) 75%),
+    linear-gradient(180deg, rgba(15, 16, 28, 0.25) 0%, rgba(15, 16, 28, 0) 30%, var(--page) 100%);
+}
+
+.ghero__shade.is-light {
+  background:
+    linear-gradient(90deg, rgba(28, 16, 32, 0.85) 0%, rgba(28, 16, 32, 0.45) 45%, rgba(28, 16, 32, 0) 75%),
+    linear-gradient(180deg, rgba(28, 16, 32, 0.3) 0%, rgba(28, 16, 32, 0) 30%, var(--page) 100%);
+}
+
+.ghero__lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.45;
+}
+
+.ghero__logo {
+  width: min(92%, 38rem);
+  height: auto;
+  filter: drop-shadow(0 8px 0 rgba(7, 7, 14, 0.55)) drop-shadow(0 0 40px color-mix(in srgb, var(--accent) 35%, transparent));
+}
+
+.media-frame {
+  overflow: hidden;
+  border: 3px solid #07070e;
+  box-shadow: 8px 8px 0 0 var(--accent);
+  background: var(--surface);
+}
+
+.features {
+  position: relative;
+  background: linear-gradient(170deg, var(--surface-2) 0%, var(--surface) 60%, var(--page) 100%);
+}
+
+.feature {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .feature {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 4rem;
+  }
+
+  .feature.is-flip {
+    grid-template-columns: 1fr 1.25fr;
+  }
+
+  .feature.is-flip .feature__media {
+    order: 2;
+  }
+}
+
+.feature__media {
+  aspect-ratio: 16 / 9;
+  transform: rotate(-0.8deg);
+}
+
+.feature.is-flip .feature__media {
+  transform: rotate(0.8deg);
+  box-shadow: 8px 8px 0 0 var(--accent-2);
+}
+
+.feature__num {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent);
+}
+
+.hl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .hl-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hl-grid.has-images > :nth-child(6n + 1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+.hl {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 3px solid #07070e;
+  box-shadow: 5px 5px 0 0 color-mix(in srgb, var(--accent) 80%, transparent);
+  transition: box-shadow 200ms;
+}
+
+.hl:hover {
+  box-shadow: 5px 5px 0 0 var(--accent-2);
+}
+
+.hl__img {
+  flex: 1;
+  min-height: 8rem;
+  overflow: hidden;
+  border-bottom: 3px solid #07070e;
+}
+
+.hl__img img {
+  transition: transform 500ms var(--ease-out-strong);
+}
+
+.hl:hover .hl__img img {
+  transform: scale(1.06);
+}
+
+.hl__body {
+  position: relative;
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.hl__index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-2);
+}
+
+.hl__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.loops {
+  display: grid;
+  gap: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .loops {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .loops > :first-child {
+    grid-row: span 2;
+  }
+}
+
+.facts-wrap {
+  position: relative;
+  background: var(--surface-2);
+}
+</style>

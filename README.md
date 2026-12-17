@@ -1,0 +1,75 @@
+# GrabsGames: сайт студии
+
+Лендинг студии Grab's Games: главная, страницы игр, новости, подписка и форма связи.
+Языки: EN (по умолчанию, без префикса), RU (`/ru`), ES (`/es`).
+
+- `frontend/`: Nuxt 4 (SSR), Tailwind CSS 4, @nuxtjs/i18n, иконки Lucide и Simple Icons.
+- `backend/`: Laravel 12 (PHP 8.4), SQLite локально, админка Filament 4 на `/admin`.
+- `tools/`: запуск всего сразу и импорт арта из папок игр.
+
+## Запуск локально
+
+Нужны Node 22+, PHP 8.2+ (на этом компьютере стоит `C:\Users\d.grab\php84`), Composer, Python 3 с Pillow (только для импорта арта), ffmpeg.
+
+```
+npm run dev
+```
+
+Поднимает три процесса: Laravel API на http://127.0.0.1:8000, очередь писем и Nuxt на http://localhost:3000.
+Если `php` в PATH старше 8.2, укажите путь в переменной `PHP_BIN`.
+
+Первый запуск на чистой копии:
+
+```
+cd backend
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
+cd ../frontend
+npm install
+cd ..
+npm run assets
+```
+
+## Админка
+
+http://127.0.0.1:8000/admin. Логин и пароль задаются в `backend/.env` (`ADMIN_EMAIL`, `ADMIN_PASSWORD`) и создаются сидером.
+Ещё одного пользователя можно добавить командой `php artisan make:filament-user`.
+
+В админке:
+- **News**: новости на трёх языках. Пустая дата публикации = черновик. Кнопка «Email subscribers» рассылает опубликованную новость подтверждённым подписчикам, каждому на его языке.
+- **Games**: тексты, ссылки (Steam, itch, Discord), дата релиза, логотип, арт, видео, скриншоты, фичи, боги/дисциплины, факт-лист, пресс-кит.
+- **Studio & founder**: заголовок главной, текст и фото «Об авторе», цифры, бегущая строка.
+- **Social links**: соцсети в футере и блоке контактов.
+- **Messages**: заявки из формы связи. **Subscribers**: подписчики и выгрузка в CSV.
+
+Письма локально не отправляются, а пишутся в `backend/storage/logs/laravel.log`.
+Адрес, куда приходят заявки: `CONTACT_MAIL_TO` в `backend/.env`.
+
+## Арт игр
+
+`npm run assets` (`tools/import_assets.py`) берёт арт, скриншоты и видео из папок игр
+(`Desktop\the-game-td-train` и `Desktop\Myth Happens`), только читая их, и кладёт:
+- в `frontend/public/media/`: логотип студии, слои параллакса кей-арта, картинку для соцсетей;
+- в `backend/storage/app/public/`: арт игр, видео-лупы, пресс-киты, фото основателя (это можно менять в админке).
+
+Временное: логотип OWHAP вырезан из превью тестовой Steam-страницы (`tools/src/owhap_logo_cut.png`),
+логотип и кей-арт будут заменены финальными.
+
+## Выкладка на VPS (позже)
+
+- Nuxt: `npm run build` в `frontend/`, затем `node .output/server/index.mjs` (pm2 или systemd).
+  Переменные: `NUXT_PUBLIC_SITE_URL=https://домен`, `NUXT_API_ORIGIN=http://127.0.0.1:8000`.
+- Laravel: PHP-FPM 8.3+, `APP_ENV=production`, `APP_DEBUG=false`, MySQL или SQLite, SMTP почты студии,
+  `FRONTEND_URL=https://домен`, воркер `php artisan queue:work` через systemd.
+- nginx: `/` на Nuxt; `/admin`, `/livewire`, `/filament`, `/css`, `/js`, `/fonts` на Laravel (public/);
+  `/api` и `/storage` Nuxt проксирует сам, но их можно отдать nginx напрямую.
+
+## Проверки
+
+```
+cd backend && php artisan test
+cd frontend && npx nuxi typecheck && npx nuxi build
+```

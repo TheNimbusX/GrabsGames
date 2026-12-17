@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Filament\Resources\StudioProfiles\Schemas;
+
+use App\Filament\Support\Translatable as T;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Schema;
+
+class StudioProfileForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        $localized = fn (string $field, string $label) => Tabs::make($label)->tabs([
+            Tab::make('EN')->schema([TextInput::make("{$field}.en")->label($label)]),
+            Tab::make('RU')->schema([TextInput::make("{$field}.ru")->label($label)]),
+            Tab::make('ES')->schema([TextInput::make("{$field}.es")->label($label)]),
+        ]);
+
+        return $schema->components([
+            Section::make('Home page hero')->schema([
+                T::tabs('Hero', [
+                    T::text('hero_title', 'Hero title'),
+                    T::textarea('hero_text', 'Hero text', 3),
+                ]),
+            ]),
+            Section::make('About the founder')->columns(2)->schema([
+                TextInput::make('founder_name')->label('Name'),
+                FileUpload::make('founder_photo')->label('Photo')->disk('public')->directory('studio')->image()->avatar(),
+                T::tabs('Founder', [
+                    T::text('founder_role', 'Role'),
+                    T::textarea('founder_bio', 'Story (blank line = new paragraph)', 8),
+                ]),
+                Repeater::make('founder_facts')->label('Facts (big number + caption)')->schema([
+                    $localized('value', 'Value'),
+                    $localized('label', 'Caption'),
+                ])->grid(2)->collapsible()->columnSpanFull(),
+            ]),
+            Section::make('Ticker line')->schema([
+                Repeater::make('ticker')->label('Items')->schema([
+                    TextInput::make('en')->label('EN'),
+                    TextInput::make('ru')->label('RU'),
+                    TextInput::make('es')->label('ES'),
+                ])->columns(3)->reorderable(),
+            ]),
+        ]);
+    }
+}

@@ -1,0 +1,379 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   GrabsGames design tokens
+   "Anime battle" energy, recoloured with the palettes of our games:
+   DoO Night (Olympus, We Have A Problem) and the Olympus Games logo.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink: #0f101c;
+  --color-ink-2: #150a1c;
+  --color-night: #191a33;
+  --color-plum: #260d34;
+  --color-line: #353587;
+  --color-line-soft: #2a2950;
+  --color-cream: #f6f2e8;
+  --color-muted: #b6b3d6;
+  --color-magenta: #d03791;
+  --color-magenta-hot: #fe6c90;
+  --color-crimson: #c4222c;
+  --color-gold: #ffcf4d;
+  --color-gold-deep: #e09a2e;
+  --color-orange: #ff8d6e;
+  --color-blue: #6e97ff;
+  --color-purple: #87286a;
+  --color-mint: #6effde;
+  --color-coral: #ff6a3d;
+  --color-sky: #8cd2fc;
+
+  --ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+  --ease-out-strong: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Per-section accent set. Studio default = night magenta/gold. */
+:root,
+[data-theme="night"] {
+  --accent: var(--color-magenta);
+  --accent-hot: var(--color-magenta-hot);
+  --accent-2: var(--color-gold);
+  --accent-3: var(--color-blue);
+  --surface: var(--color-night);
+  --surface-2: var(--color-plum);
+  --page: var(--color-ink);
+  --on-accent: #fff8ea;
+}
+
+[data-theme="games"] {
+  --accent: var(--color-coral);
+  --accent-hot: #ff8a5c;
+  --accent-2: #ffcf74;
+  --accent-3: var(--color-sky);
+  --surface: #2a1430;
+  --surface-2: #36163a;
+  --page: #1c1020;
+  --on-accent: #22101f;
+}
+
+/* z-index contract: base 0 / sticky nav 100 / overlay 200 / modal 300 / toast 500 */
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+
+  img, video {
+    max-width: 100%;
+    display: block;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .container-gg {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .section-gap {
+    padding-block: clamp(4rem, 8vw, 8rem);
+  }
+
+  .label-caps {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .pixelated {
+    image-rendering: pixelated;
+  }
+
+  /* Hero-size display type. */
+  .display-xl {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 7vw, 5.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+
+  .display-lg {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 4.4vw, 3.4rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  /* Energy glow for key words. */
+  .glow-gold {
+    color: var(--accent-2);
+    text-shadow:
+      0 0 18px color-mix(in srgb, var(--accent-2) 55%, transparent),
+      0 0 46px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--color-cream) 40%, transparent);
+  }
+
+  /* Manga panel: thick ink border with a hard offset shadow in the accent colour. */
+  .panel {
+    position: relative;
+    background: var(--surface);
+    border: 3px solid #07070e;
+    box-shadow: 6px 6px 0 0 var(--accent);
+  }
+
+  .panel-gold {
+    box-shadow: 6px 6px 0 0 var(--accent-2);
+  }
+
+  /* Manga screen tone (halftone dots). */
+  .halftone {
+    background-image: radial-gradient(color-mix(in srgb, var(--color-cream) 22%, transparent) 1.1px, transparent 1.3px);
+    background-size: 9px 9px;
+  }
+
+  /* Diagonal section cut. */
+  .cut-diagonal {
+    clip-path: polygon(0 clamp(1.5rem, 4vw, 4rem), 100% 0, 100% calc(100% - clamp(1.5rem, 4vw, 4rem)), 0 100%);
+  }
+
+  .cut-top {
+    clip-path: polygon(0 clamp(1.5rem, 4vw, 4rem), 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* Speed lines radiating from a focal point. Uneven ray widths so it never reads as a clean ring. */
+  .speed-lines {
+    --sx: 70%;
+    --sy: 50%;
+    --sc: color-mix(in srgb, var(--accent-2) 16%, transparent);
+    background:
+      repeating-conic-gradient(from 3deg at var(--sx) var(--sy),
+        var(--sc) 0deg 0.7deg, transparent 0.7deg 3.1deg,
+        var(--sc) 3.1deg 3.5deg, transparent 3.5deg 7.9deg,
+        var(--sc) 7.9deg 9.1deg, transparent 9.1deg 11deg,
+        var(--sc) 11deg 11.3deg, transparent 11.3deg 16.4deg);
+    -webkit-mask-image: radial-gradient(circle at var(--sx) var(--sy), transparent 0 14%, rgba(0, 0, 0, 0.55) 34%, #000 70%);
+    mask-image: radial-gradient(circle at var(--sx) var(--sy), transparent 0 14%, rgba(0, 0, 0, 0.55) 34%, #000 70%);
+  }
+
+  /* Ragged noise that breaks up the rays. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Slanted pill tag used for release dates and statuses. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    background: var(--accent-2);
+    transform: skewX(-10deg);
+  }
+
+  .tag > * {
+    transform: skewX(10deg);
+  }
+
+  /* Form fields */
+  .field-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .field {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    color: var(--color-cream);
+    background: color-mix(in srgb, var(--color-ink) 70%, transparent);
+    border: 1px solid var(--color-line);
+    border-radius: 0;
+    transition: border-color 200ms, background-color 200ms;
+  }
+
+  .field::placeholder {
+    color: color-mix(in srgb, var(--color-muted) 55%, transparent);
+  }
+
+  .field:hover {
+    border-color: color-mix(in srgb, var(--accent-3) 60%, var(--color-line));
+  }
+
+  .field:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+    border-color: var(--color-blue);
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-crimson);
+  }
+
+  .field-error {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: #ff6b74;
+  }
+
+  /* Rich text from the admin panel */
+  .prose-gg {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 72ch;
+    color: color-mix(in srgb, var(--color-cream) 88%, transparent);
+  }
+
+  .prose-gg > * + * { margin-top: 1.1em; }
+  .prose-gg h2, .prose-gg h3 { font-weight: 800; color: var(--color-cream); margin-top: 1.8em; }
+  .prose-gg h2 { font-size: 1.6rem; }
+  .prose-gg h3 { font-size: 1.25rem; }
+  .prose-gg a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-gg strong { color: var(--color-cream); }
+  .prose-gg ul { list-style: square; padding-left: 1.3em; }
+  .prose-gg ol { list-style: decimal; padding-left: 1.3em; }
+  .prose-gg blockquote { border-left: 3px solid var(--accent); padding-left: 1em; color: var(--color-muted); }
+  .prose-gg img { border: 3px solid #07070e; box-shadow: 6px 6px 0 var(--accent); margin-block: 1.6em; }
+}
+
+/* ------------------------------------------------------------------ motion */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition: opacity 480ms ease-out, transform 480ms var(--ease-out-strong);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lift {
+    transition: transform 200ms var(--ease-spring), box-shadow 200ms var(--ease-spring);
+  }
+
+  .lift:hover {
+    transform: translate3d(-3px, -3px, 0) scale(1.015);
+  }
+
+  .shake-hover:hover {
+    animation: gg-shake 260ms steps(2, end) 1;
+  }
+}
+
+@keyframes gg-shake {
+  0% { translate: 0 0; }
+  25% { translate: -2px 1px; }
+  50% { translate: 2px -1px; }
+  75% { translate: -1px -1px; }
+  100% { translate: 0 0; }
+}
+
+@keyframes gg-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes gg-flicker {
+  0%, 100% { opacity: 0.9; }
+  45% { opacity: 0.55; }
+  50% { opacity: 1; }
+  80% { opacity: 0.7; }
+}
+
+@keyframes gg-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 300ms ease, transform 300ms var(--ease-out-strong);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

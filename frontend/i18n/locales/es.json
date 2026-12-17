@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "tagline": "Estudio de videojuegos indie",
+    "description": "Grab's Games es un estudio indie que crea juegos ruidosos y míticos para PC: Olympus, We Have A Problem y Olympus Games."
+  },
+  "nav": {
+    "games": "Juegos",
+    "news": "Noticias",
+    "about": "Estudio",
+    "contact": "Contacto",
+    "skip": "Saltar al contenido",
+    "menu": "Abrir menú",
+    "close": "Cerrar menú",
+    "language": "Idioma",
+    "home": "GrabsGames, inicio"
+  },
+  "hero": {
+    "label": "Estudio de videojuegos indie",
+    "ourGames": "Nuestros juegos",
+    "playDemo": "Juega la demo gratis",
+    "scroll": "Desliza"
+  },
+  "games": {
+    "kicker": "Juegos",
+    "title": "Dos juegos. Una montaña.",
+    "explore": "Ver el juego",
+    "demo": "Demo gratis",
+    "wishlist": "Añadir a deseados en Steam",
+    "steamSoon": "Página de Steam pronto",
+    "release": "Lanzamiento",
+    "subscribe": "Avísame",
+    "discord": "Únete al Discord",
+    "publisher": "Editado por {name}"
+  },
+  "about": {
+    "kicker": "Quién lo hace",
+    "title": "Detrás del estudio"
+  },
+  "news": {
+    "kicker": "Desde la forja",
+    "title": "Noticias",
+    "all": "Todas las noticias",
+    "readMore": "Leer",
+    "empty": "Aún no hay noticias. Suscríbete y te enterarás el primero.",
+    "back": "Volver a noticias",
+    "more": "Cargar más",
+    "pageTitle": "Noticias del estudio",
+    "pageText": "Lanzamientos, demos, actualizaciones e historias del desarrollo."
+  },
+  "subscribe": {
+    "kicker": "Newsletter",
+    "title": "Entérate el primero",
+    "text": "Fechas de lanzamiento, demos y grandes actualizaciones. Pocos correos al año, nunca spam.",
+    "email": "Correo",
+    "placeholder": "tu{'@'}ejemplo.com",
+    "consentStart": "Acepto recibir noticias de GrabsGames por correo y la",
+    "consentLink": "política de privacidad",
+    "button": "Suscribirme",
+    "sending": "Enviando",
+    "success": "¡Casi listo! Revisa tu correo y confirma la suscripción.",
+    "error": "Algo ha fallado. Inténtalo de nuevo en un minuto.",
+    "consentRequired": "Marca la casilla para que podamos escribirte."
+  },
+  "contact": {
+    "kicker": "Contacto",
+    "title": "Escribe al estudio",
+    "text": "Editoras, prensa, streamers, jugadores: Denis lee cada mensaje en persona.",
+    "name": "Nombre",
+    "email": "Correo",
+    "topic": "Tema",
+    "topics": {
+      "business": "Negocios",
+      "press": "Prensa",
+      "players": "Jugadores",
+      "other": "Otro"
+    },
+    "message": "Mensaje",
+    "messagePlaceholder": "Cuéntanos qué tienes en mente",
+    "send": "Enviar mensaje",
+    "sending": "Enviando",
+    "success": "¡Gracias! Hemos recibido tu mensaje. Solemos responder en pocos días.",
+    "error": "El mensaje no se ha enviado. Inténtalo de nuevo.",
+    "rateLimit": "Demasiados mensajes seguidos. Descansa un momento y vuelve a intentarlo.",
+    "required": "Este campo es obligatorio.",
+    "invalidEmail": "Este correo no parece correcto.",
+    "tooShort": "Un poco más largo, por favor (mínimo 10 caracteres)."
+  },
+  "game": {
+    "back": "Todos los juegos",
+    "about": "Sobre el juego",
+    "features": "Qué te espera",
+    "loops": "En movimiento",
+    "gallery": "Capturas",
+    "facts": "Ficha técnica",
+    "presskit": "Kit de prensa",
+    "presskitText": "Logo, key art y capturas a tamaño completo. Uso libre en artículos, vídeos y directos sobre el juego.",
+    "download": "Descargar kit de prensa",
+    "other": "También del estudio",
+    "play": "Reproducir vídeo",
+    "pause": "Pausar vídeo",
+    "follow": "Sigue el juego"
+  },
+  "lightbox": {
+    "open": "Abrir captura {n}",
+    "close": "Cerrar",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "counter": "{n} de {total}"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "privacy": "Privacidad",
+    "follow": "Sigue al estudio",
+    "top": "Volver arriba",
+    "note": "Hecho con demasiados dioses."
+  },
+  "subscription": {
+    "confirmed": {
+      "title": "¡Ya estás dentro!",
+      "text": "Suscripción confirmada. Te escribiremos cuando haya noticias de verdad."
+    },
+    "unsubscribed": {
+      "title": "Te has dado de baja",
+      "text": "No recibirás más correos. Puedes volver cuando quieras."
+    },
+    "invalid": {
+      "title": "Este enlace ya no funciona",
+      "text": "Puede que sea antiguo o que ya se haya usado. Prueba a suscribirte de nuevo."
+    },
+    "home": "Volver a la web"
+  },
+  "error": {
+    "notFoundTitle": "Perdidos entre las nubes",
+    "notFoundText": "Esta página se cayó del Olimpo. El resto de la web sigue en pie.",
+    "genericTitle": "Algo se ha roto",
+    "genericText": "Los dioses ya lo están mirando. Inténtalo de nuevo en un momento.",
+    "home": "Ir al inicio"
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: 17 de diciembre de 2026",
+    "intro": "Esta web pertenece a Grab's Games (Denis Grab). Recogemos lo mínimo posible y nunca vendemos ni compartimos tus datos.",
+    "sections": [
+      {
+        "title": "Qué recogemos",
+        "text": "Solo lo que nos envías tú: nombre, correo y mensaje cuando usas el formulario de contacto, y tu correo e idioma cuando te suscribes. El servidor también guarda la dirección IP del envío para protegernos del spam."
+      },
+      {
+        "title": "Para qué",
+        "text": "Para responder a tu mensaje y enviarte la newsletter que has pedido. La base legal es tu consentimiento (newsletter) y nuestro interés legítimo en responderte (formulario de contacto)."
+      },
+      {
+        "title": "Newsletter",
+        "text": "Usamos doble confirmación: recibes un correo y la suscripción solo empieza cuando la confirmas. Cada correo incluye un enlace para darte de baja con un clic."
+      },
+      {
+        "title": "Cookies y seguimiento",
+        "text": "Sin analítica, sin anuncios, sin píxeles de seguimiento. La web guarda una sola cookie técnica con el idioma elegido."
+      },
+      {
+        "title": "Cuánto tiempo",
+        "text": "Los mensajes de contacto se guardan hasta dos años. Los datos de la newsletter se guardan hasta que te das de baja y se borran si lo pides."
+      },
+      {
+        "title": "Tus derechos",
+        "text": "Puedes pedirnos ver, corregir o borrar tus datos en cualquier momento a través del formulario de contacto. También puedes presentar una reclamación ante la autoridad de protección de datos (en España, la AEPD)."
+      }
+    ]
+  }
+}

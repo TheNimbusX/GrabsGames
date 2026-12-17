@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "tagline": "Indie game studio",
+    "description": "Grab's Games is an indie studio making loud, mythic games for PC: Olympus, We Have A Problem and Olympus Games."
+  },
+  "nav": {
+    "games": "Games",
+    "news": "News",
+    "about": "About",
+    "contact": "Contact",
+    "skip": "Skip to content",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "language": "Language",
+    "home": "GrabsGames home"
+  },
+  "hero": {
+    "label": "Indie game studio",
+    "ourGames": "Our games",
+    "playDemo": "Play the free demo",
+    "scroll": "Scroll"
+  },
+  "games": {
+    "kicker": "Games",
+    "title": "Two games. One mountain.",
+    "explore": "Explore the game",
+    "demo": "Free demo",
+    "wishlist": "Wishlist on Steam",
+    "steamSoon": "Steam page soon",
+    "release": "Release",
+    "subscribe": "Get notified",
+    "discord": "Join Discord",
+    "publisher": "Published by {name}"
+  },
+  "about": {
+    "kicker": "Who makes this",
+    "title": "Behind the studio"
+  },
+  "news": {
+    "kicker": "From the forge",
+    "title": "News",
+    "all": "All news",
+    "readMore": "Read",
+    "empty": "No news yet. Subscribe and you will hear it first.",
+    "back": "Back to news",
+    "more": "Load more",
+    "pageTitle": "Studio news",
+    "pageText": "Releases, demos, updates and stories from development."
+  },
+  "subscribe": {
+    "kicker": "Newsletter",
+    "title": "Hear it first",
+    "text": "Release dates, demos and big updates. A few emails a year, never spam.",
+    "email": "Email",
+    "placeholder": "you{'@'}example.com",
+    "consentStart": "I agree to receive GrabsGames news by email and accept the",
+    "consentLink": "privacy policy",
+    "button": "Subscribe",
+    "sending": "Sending",
+    "success": "Almost there! Check your inbox and confirm the subscription.",
+    "error": "Something went wrong. Please try again in a minute.",
+    "consentRequired": "Please tick the box so we can email you."
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Write to the studio",
+    "text": "Publishers, press, streamers, players: every message lands with Denis personally.",
+    "name": "Name",
+    "email": "Email",
+    "topic": "Topic",
+    "topics": {
+      "business": "Business",
+      "press": "Press",
+      "players": "Players",
+      "other": "Other"
+    },
+    "message": "Message",
+    "messagePlaceholder": "Tell us what you have in mind",
+    "send": "Send message",
+    "sending": "Sending",
+    "success": "Thank you! Your message is in. We usually reply within a few days.",
+    "error": "The message did not go through. Please try again.",
+    "rateLimit": "Too many messages in a row. Take a short break and try again.",
+    "required": "This field is required.",
+    "invalidEmail": "This email does not look right.",
+    "tooShort": "A little longer, please (at least 10 characters)."
+  },
+  "game": {
+    "back": "All games",
+    "about": "About the game",
+    "features": "What you do",
+    "loops": "In motion",
+    "gallery": "Screenshots",
+    "facts": "Fact sheet",
+    "presskit": "Press kit",
+    "presskitText": "Logo, key art and screenshots in full size. Free to use in articles, videos and streams about the game.",
+    "download": "Download press kit",
+    "other": "Also from the studio",
+    "play": "Play video",
+    "pause": "Pause video",
+    "follow": "Follow the game"
+  },
+  "lightbox": {
+    "open": "Open screenshot {n}",
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "counter": "{n} of {total}"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "privacy": "Privacy",
+    "follow": "Follow the studio",
+    "top": "Back to top",
+    "note": "Made with too many gods."
+  },
+  "subscription": {
+    "confirmed": {
+      "title": "You are in!",
+      "text": "Your subscription is confirmed. We will write when there is real news."
+    },
+    "unsubscribed": {
+      "title": "You are unsubscribed",
+      "text": "No more emails from us. You can come back any time."
+    },
+    "invalid": {
+      "title": "This link no longer works",
+      "text": "It may be old or already used. Try subscribing again."
+    },
+    "home": "Back to the site"
+  },
+  "error": {
+    "notFoundTitle": "Lost in the clouds",
+    "notFoundText": "This page fell off Olympus. The rest of the site is still standing.",
+    "genericTitle": "Something broke",
+    "genericText": "The gods are looking into it. Please try again in a moment.",
+    "home": "Go home"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: 17 December 2026",
+    "intro": "This site belongs to Grab's Games (Denis Grab). We collect as little as possible and never sell or share your data.",
+    "sections": [
+      {
+        "title": "What we collect",
+        "text": "Only what you send us yourself: your name, email and message when you use the contact form, and your email and language when you subscribe to the newsletter. Our server also records the IP address of form submissions to protect against spam."
+      },
+      {
+        "title": "Why",
+        "text": "To answer your message and to send the newsletter you asked for. The legal basis is your consent (newsletter) and our legitimate interest in answering you (contact form)."
+      },
+      {
+        "title": "Newsletter",
+        "text": "We use double opt-in: you get an email and the subscription starts only after you confirm it. Every email has an unsubscribe link that works in one click."
+      },
+      {
+        "title": "Cookies and tracking",
+        "text": "No analytics, no ads, no tracking pixels. The site stores one technical cookie with your chosen language."
+      },
+      {
+        "title": "How long",
+        "text": "Contact messages are kept for up to two years. Newsletter data is kept until you unsubscribe and is then deleted on request."
+      },
+      {
+        "title": "Your rights",
+        "text": "You can ask us to show, correct or delete your data at any time through the contact form. You can also file a complaint with your data protection authority."
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "grabsgames-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "build": "npm --prefix frontend run build",
+    "assets": "python tools/import_assets.py"
+  }
+}

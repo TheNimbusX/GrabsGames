@@ -1,0 +1,72 @@
+export interface Loop {
+  src: string
+  poster: string | null
+  caption: string | null
+}
+
+export interface GameBrief {
+  slug: string
+  title: string
+  theme: 'night' | 'games'
+  tagline: string | null
+  summary: string | null
+  genre: string | null
+  release: string | null
+  platforms: string | null
+  publisher: string | null
+  links: { steam?: string, itch?: string, discord?: string }
+  logo: string | null
+  cover: string | null
+  heroImage: string | null
+  heroVideo: string | null
+  loops: Loop[]
+}
+
+export interface GameFull extends GameBrief {
+  description: string | null
+  screenshots: string[]
+  features: { title: string | null, text: string | null, media: string | null }[]
+  highlightsTitle: string | null
+  highlights: { name: string | null, note: string | null, image: string | null }[]
+  facts: { label: string | null, value: string | null }[]
+  presskit: string | null
+}
+
+export interface SocialLink {
+  platform: string
+  label: string
+  url: string
+}
+
+export interface SiteData {
+  locale: string
+  hero: { title: string | null, text: string | null }
+  founder: {
+    name: string | null
+    role: string | null
+    bio: string | null
+    photo: string | null
+    facts: { value: string | null, label: string | null }[]
+  }
+  ticker: string[]
+  socials: SocialLink[]
+  games: GameBrief[]
+}
+
+export interface PostBrief {
+  slug: string
+  title: string
+  excerpt: string | null
+  cover: string | null
+  publishedAt: string | null
+  game: { slug: string, title: string } | null
+}
+
+export interface PostFull extends PostBrief {
+  body: string | null
+}
+
+export interface Paginated<T> {
+  data: T[]
+  meta: { current_page: number, last_page: number, total: number }
+}
