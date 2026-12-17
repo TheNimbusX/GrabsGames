@@ -86,12 +86,23 @@ watch(open, (v) => {
   .burger {
     display: none !important;
   }
+
+  /* header.nav outranks the plain .nav rule below */
+  header.nav {
+    --nav-h: 5rem;
+  }
 }
 
+/*
+ * Sticky, not fixed: in-app browsers (Telegram, Instagram) and mobile Safari move fixed bars around
+ * while their toolbars collapse. The negative margin lets the page start under the bar, as before.
+ */
 .nav {
-  position: fixed;
-  inset: 0 0 auto 0;
+  --nav-h: 4rem;
+  position: sticky;
+  top: 0;
   z-index: 100;
+  margin-bottom: calc(-1 * var(--nav-h) - 1px); /* 1px: the bottom border */
   view-transition-name: site-nav;
   transition: background-color 250ms, border-color 250ms, backdrop-filter 250ms;
   border-bottom: 1px solid transparent;
