@@ -1,0 +1,14 @@
+# /etc/systemd/system/grabsgames-queue.service
+[Unit]
+Description=GrabsGames mail queue (Laravel)
+After=network.target
+
+[Service]
+User=grabs
+WorkingDirectory=/var/www/grabsgames/backend
+ExecStart=/usr/bin/php artisan queue:work --sleep=3 --tries=3 --max-time=3600
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
