@@ -24,7 +24,7 @@ const to = computed(() => localePath(`/games/${props.game.slug}`))
     <div class="card__body">
       <div class="flex flex-wrap items-center gap-3">
         <span v-if="game.release" class="tag"><span>{{ game.release }}</span></span>
-        <span v-if="game.genre" class="label-caps text-cream/70">{{ game.genre }}</span>
+        <span v-if="game.genre" class="label-caps text-cream/85">{{ game.genre }}</span>
       </div>
 
       <img v-if="game.logo" :src="game.logo" :alt="game.title" loading="lazy" class="card__logo">

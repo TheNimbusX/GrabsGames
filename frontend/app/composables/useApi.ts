@@ -1,13 +1,16 @@
 import type { SiteData } from '~/types/api'
 
-/** useFetch against the Laravel API (through the Nuxt proxy), keyed and localised by the current locale. */
+/**
+ * useFetch against the Laravel API (through the Nuxt proxy), keyed by locale.
+ * Data already loaded in this visit is reused, so going back to a page shows it instantly.
+ */
 export function useApi<T>(path: string | (() => string), opts: { query?: Record<string, unknown>, key?: string } = {}) {
   const { locale } = useI18n()
   const url = typeof path === 'function' ? path : () => path
   return useFetch<T>(url, {
-    key: opts.key ? `${opts.key}:${locale.value}` : undefined,
+    key: () => `${opts.key || url()}:${locale.value}`,
     query: computed(() => ({ ...(opts.query || {}), locale: locale.value })),
-    watch: [locale],
+    getCachedData: (key, nuxtApp, ctx) => (ctx.cause === 'refresh:manual' ? undefined : nuxtApp.payload.data[key] ?? nuxtApp.static.data[key]),
   })
 }
 

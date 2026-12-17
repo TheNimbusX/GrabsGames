@@ -7,6 +7,8 @@ useHead(() => ({
   link: [...(head.value.link || [])],
   meta: [...(head.value.meta || [])],
   titleTemplate: (title?: string) => (title ? `${title} · GrabsGames` : `GrabsGames · ${t('meta.tagline')}`),
+  // Without JavaScript the scroll entrances never fire, so show everything as is.
+  noscript: [{ innerHTML: '<style>.reveal{opacity:1!important;transform:none!important;clip-path:none!important}</style>' }],
 }))
 
 useSeoMeta({

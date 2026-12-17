@@ -54,7 +54,7 @@ async function submit() {
         <legend class="field-label">
           {{ t('contact.topic') }}
         </legend>
-        <div class="flex flex-wrap gap-2">
+        <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           <label v-for="tp in topics" :key="tp" class="chip" :class="{ 'is-on': form.topic === tp }">
             <input v-model="form.topic" type="radio" name="topic" :value="tp" class="sr-only">
             <span>{{ t(`contact.topics.${tp}`) }}</span>
@@ -143,6 +143,7 @@ async function submit() {
 
 .chip {
   cursor: pointer;
+  text-align: center;
   padding: 0.5rem 1rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;

@@ -36,11 +36,11 @@ class SiteSeeder extends Seeder
         }
 
         $profile->fill([
-            'hero_title' => self::t('Small studio. Big myths.', 'Маленькая студия. Большие мифы.', 'Estudio pequeño. Mitos enormes.'),
+            'hero_title' => self::t("Grab's Games\nIndie games about Greek gods", "Grab's Games\nИнди-игры про греческих богов", "Grab's Games\nJuegos indie sobre dioses griegos"),
             'hero_text' => self::t(
-                "Grab's Games is an indie studio that makes loud, mythic games for PC. Two of them land in 2027.",
-                'Grab\'s Games: инди-студия, которая делает громкие игры про мифы для ПК. В 2027 году выходят сразу две.',
-                "Grab's Games es un estudio indie que hace juegos ruidosos y míticos para PC. En 2027 llegan dos.",
+                "Grab's Games is Denis Grab's indie studio. We make PC games about Greek myths: a tower defense against hordes of titans and a party game hosted by the gods.",
+                'Grab\'s Games: инди-студия Дениса Граба. Делаем игры для ПК по греческим мифам: tower defense против орд титанов и пати-игру, которую ведут боги.',
+                "Grab's Games es el estudio indie de Denis Grab. Hacemos juegos para PC sobre mitos griegos: un tower defense contra hordas de titanes y un party game presentado por los dioses.",
             ),
             'founder_name' => 'Denis Grab',
             'founder_role' => self::t('Founder, game developer', 'Основатель, разработчик игр', 'Fundador, desarrollador de juegos'),
@@ -59,7 +59,6 @@ class SiteSeeder extends Seeder
             'founder_facts' => [
                 ['value' => self::t('3 years', '3 года', '3 años'), 'label' => self::t('in game development', 'в геймдеве', 'haciendo juegos')],
                 ['value' => self::t('2 games', '2 игры', '2 juegos'), 'label' => self::t('coming in 2027', 'выходят в 2027', 'llegan en 2027')],
-                ['value' => '200K+', 'label' => self::t('views in the first 10 days', 'просмотров за первые 10 дней', 'vistas en los primeros 10 días')],
             ],
             'ticker' => [
                 self::t('Olympus, We Have A Problem: February 2027', 'Olympus, We Have A Problem: февраль 2027', 'Olympus, We Have A Problem: febrero 2027'),
@@ -277,11 +276,11 @@ class SiteSeeder extends Seeder
                     'media' => "$dir/shots/09.webp",
                 ],
                 [
-                    'title' => self::t('Path to Olympus', 'Путь на Олимп', 'Camino al Olimpo'),
+                    'title' => self::t('Your own mortal', 'Твой смертный', 'Tu propio mortal'),
                     'text' => self::t(
-                        'A solo run from a village to the top of the mountain: three lives, gifts and wagers from the gods, rivals who hold grudges, and a duel with a god at the end.',
-                        'Одиночный забег от деревни до вершины горы: три жизни, дары и пари богов, соперники, которые помнят обиды, и дуэль с богом в конце.',
-                        'Una partida en solitario desde una aldea hasta la cima: tres vidas, regalos y apuestas de los dioses, rivales rencorosos y un duelo con un dios al final.',
+                        'Hermes signs you up for the Games right at his stall: pick the hair, face, skin and outfit of your cube hero and step into the arena. Zeus is already watching.',
+                        'Гермес записывает тебя на Игры прямо у своей лавки: выбери кубическому герою причёску, лицо, кожу и наряд и выходи на арену. Зевс уже смотрит.',
+                        'Hermes te inscribe en los Juegos en su propio puesto: elige el peinado, la cara, la piel y la ropa de tu héroe de cubos y sal a la arena. Zeus ya está mirando.',
                     ),
                     'media' => "$dir/features/signup.webp",
                 ],
@@ -312,7 +311,7 @@ class SiteSeeder extends Seeder
             ],
             'facts' => [
                 ['label' => self::t('Genre', 'Жанр', 'Género'), 'value' => self::t('Voxel party game', 'Воксельная пати-игра', 'Party game de vóxeles')],
-                ['label' => self::t('Players', 'Игроки', 'Jugadores'), 'value' => self::t('1 to 16, online and solo', 'От 1 до 16, онлайн и соло', 'De 1 a 16, online y en solitario')],
+                ['label' => self::t('Modes', 'Режимы', 'Modos'), 'value' => self::t('Online Games for up to 16 players, solo run Path to Olympus', 'Онлайн-Игры до 16 игроков, одиночный забег Путь на Олимп', 'Juegos online de hasta 16 jugadores, partida en solitario Camino al Olimpo')],
                 ['label' => self::t('Disciplines', 'Дисциплины', 'Pruebas'), 'value' => self::t('20 at launch', '20 на релизе', '20 de lanzamiento')],
                 ['label' => self::t('Release', 'Релиз', 'Lanzamiento'), 'value' => self::t('Q1 2027', 'I квартал 2027', 'Primer trimestre de 2027')],
                 ['label' => self::t('Platform', 'Платформа', 'Plataforma'), 'value' => self::t('PC (Steam)', 'ПК (Steam)', 'PC (Steam)')],

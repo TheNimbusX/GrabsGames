@@ -30,7 +30,8 @@ class SiteApiTest extends TestCase
         $this->getJson('/api/site?locale=ru')
             ->assertOk()
             ->assertJsonPath('locale', 'ru')
-            ->assertJsonPath('hero.title', 'Маленькая студия. Большие мифы.')
+            ->assertJsonPath('hero.title', "Grab's Games\nИнди-игры про греческих богов")
+            ->assertJsonCount(2, 'founder.facts')
             ->assertJsonPath('founder.name', 'Denis Grab')
             ->assertJsonCount(2, 'games')
             ->assertJsonPath('games.0.release', 'Февраль 2027');
@@ -38,7 +39,7 @@ class SiteApiTest extends TestCase
 
     public function test_unknown_locale_falls_back_to_english(): void
     {
-        $this->getJson('/api/site?locale=de')->assertJsonPath('locale', 'en')->assertJsonPath('hero.title', 'Small studio. Big myths.');
+        $this->getJson('/api/site?locale=de')->assertJsonPath('locale', 'en')->assertJsonPath('hero.title', "Grab's Games\nIndie games about Greek gods");
     }
 
     public function test_game_page_and_media_urls(): void

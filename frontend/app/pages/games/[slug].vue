@@ -48,15 +48,21 @@ useHead(() => ({
   <div :data-theme="g.theme" class="game-page">
     <!-- HERO -->
     <section class="ghero grain" aria-labelledby="game-title">
-      <HeroParallax v-if="isNight" />
-      <div v-else class="absolute inset-0" aria-hidden="true">
-        <img :src="g.heroImage || g.cover || ''" alt="" class="ghero__img size-full object-cover" fetchpriority="high">
+      <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img
+          :src="g.heroImage || g.cover || ''"
+          alt=""
+          class="ghero__img calm size-full object-cover"
+          :class="{ pixelated: isNight }"
+          :style="{ objectPosition: isNight ? '68% 40%' : '55% 40%' }"
+          fetchpriority="high"
+        >
       </div>
       <div class="ghero__shade" :class="{ 'is-light': !isNight }" aria-hidden="true" />
       <div class="speed-lines ghero__lines" style="--sx: 75%; --sy: 35%" aria-hidden="true" />
 
       <div class="container-gg relative z-10 flex min-h-[92dvh] flex-col justify-end pb-20 pt-32">
-        <NuxtLink v-reveal :to="localePath('/') + '#games'" class="label-caps mb-8 inline-flex items-center gap-2 self-start text-cream/80 hover:text-cream">
+        <NuxtLink :to="localePath('/') + '#games'" class="intro intro--left label-caps mb-8 inline-flex items-center gap-2 self-start text-cream/80 hover:text-cream">
           <Icon name="lucide:arrow-left" aria-hidden="true" />
           {{ t('game.back') }}
         </NuxtLink>
@@ -64,19 +70,19 @@ useHead(() => ({
         <h1 id="game-title" class="sr-only">
           {{ g.title }}
         </h1>
-        <img v-if="g.logo" v-reveal="1" :src="g.logo" :alt="g.title" class="ghero__logo">
+        <img v-if="g.logo" :src="g.logo" :alt="g.title" class="ghero__logo intro intro--slam" style="--d: 150ms">
 
-        <div v-reveal="2" class="mt-6 flex flex-wrap items-center gap-3">
+        <div class="intro mt-6 flex flex-wrap items-center gap-3" style="--d: 400ms">
           <span v-if="g.release" class="tag"><span>{{ t('games.release') }}: {{ g.release }}</span></span>
           <span v-if="g.genre" class="label-caps text-cream/85">{{ g.genre }}</span>
-          <span v-if="g.publisher" class="label-caps text-cream/60">· {{ t('games.publisher', { name: g.publisher }) }}</span>
+          <span v-if="g.publisher" class="label-caps text-cream/85">· {{ t('games.publisher', { name: g.publisher }) }}</span>
         </div>
 
-        <p v-if="g.tagline" v-reveal="3" class="mt-5 max-w-[46ch] text-xl font-semibold text-cream md:text-2xl">
+        <p v-if="g.tagline" style="--d: 550ms" class="intro mt-5 max-w-[46ch] text-xl font-semibold text-cream md:text-2xl">
           {{ g.tagline }}
         </p>
 
-        <div v-reveal="4" class="mt-9 flex flex-wrap gap-5">
+        <div class="intro intro--pop mt-9 flex flex-wrap gap-5" style="--d: 700ms">
           <UiButton v-if="g.links.steam" :href="g.links.steam" size="lg" icon-left="simple-icons:steam">
             {{ t('games.wishlist') }}
           </UiButton>
@@ -90,7 +96,7 @@ useHead(() => ({
             {{ t('games.discord') }}
           </UiButton>
         </div>
-        <p v-if="!g.links.steam" v-reveal="5" class="label-caps mt-5 inline-flex items-center gap-2 text-cream/70">
+        <p v-if="!g.links.steam" style="--d: 850ms" class="intro label-caps mt-5 inline-flex items-center gap-2 text-cream/85">
           <Icon name="simple-icons:steam" aria-hidden="true" />
           {{ t('games.steamSoon') }}
         </p>
@@ -109,7 +115,7 @@ useHead(() => ({
             {{ g.description }}
           </p>
         </div>
-        <div v-if="g.heroVideo" v-reveal="1" class="media-frame aspect-video">
+        <div v-if="g.heroVideo" v-reveal.wipe="1" class="media-frame aspect-video">
           <LoopVideo :src="g.heroVideo" :poster="g.cover" :label="g.title" />
         </div>
       </div>
@@ -121,16 +127,16 @@ useHead(() => ({
         <SectionHeading id="features-title" index="02" :kicker="g.title" :title="t('game.features')" />
         <ol class="mt-16 flex flex-col gap-20 md:gap-28">
           <li v-for="(f, i) in g.features" :key="i" class="feature" :class="{ 'is-flip': i % 2 === 1 }">
-            <div v-reveal class="feature__media media-frame">
+            <div v-reveal.wipe class="feature__media media-frame">
               <LoopVideo v-if="isVideo(f.media)" :src="f.media!" :label="f.title || ''" />
               <img v-else-if="f.media" :src="f.media" :alt="f.title || ''" loading="lazy" class="size-full object-cover">
             </div>
             <div class="feature__text">
-              <span v-reveal class="feature__num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
-              <h3 v-reveal="1" class="text-2xl font-black uppercase md:text-3xl">
+              <span v-reveal.slam="2" class="feature__num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+              <h3 v-reveal="{ delay: 3, variant: i % 2 ? 'left' : 'right' }" class="text-2xl font-black uppercase md:text-3xl">
                 {{ f.title }}
               </h3>
-              <p v-reveal="2" class="mt-4 max-w-[52ch] text-lg leading-relaxed text-cream/80">
+              <p v-reveal="4" class="mt-4 max-w-[52ch] text-lg leading-relaxed text-cream/80">
                 {{ f.text }}
               </p>
             </div>
@@ -144,7 +150,7 @@ useHead(() => ({
       <div class="container-gg">
         <SectionHeading id="hl-title" index="03" :kicker="g.title" :title="g.highlightsTitle || ''" />
         <ul class="hl-grid mt-14" :class="{ 'has-images': g.highlights.some(h => h.image) }">
-          <li v-for="(h, i) in g.highlights" :key="i" v-reveal="i % 4" class="hl shake-hover">
+          <li v-for="(h, i) in g.highlights" :key="i" v-reveal.pop="i % 4" class="hl shake-hover">
             <div v-if="h.image" class="hl__img">
               <img :src="h.image" :alt="h.name || ''" loading="lazy" class="size-full object-cover">
             </div>
@@ -153,7 +159,7 @@ useHead(() => ({
               <p class="hl__name">
                 {{ h.name }}
               </p>
-              <p v-if="h.note" class="mt-1 text-sm text-cream/70">
+              <p v-if="h.note" class="mt-1 text-sm text-cream/85">
                 {{ h.note }}
               </p>
             </div>
@@ -167,7 +173,7 @@ useHead(() => ({
       <div class="container-gg">
         <SectionHeading id="loops-title" index="04" :title="t('game.loops')" />
         <div class="loops mt-12">
-          <figure v-for="(l, i) in g.loops" :key="l.src" v-reveal="i" class="loop">
+          <figure v-for="(l, i) in g.loops" :key="l.src" v-reveal.wipe="i * 2" class="loop">
             <div class="media-frame aspect-video">
               <LoopVideo :src="l.src" :poster="l.poster" :label="l.caption || g.title" />
             </div>
@@ -195,7 +201,7 @@ useHead(() => ({
         <div>
           <SectionHeading id="facts-title" index="06" :title="t('game.facts')" />
           <dl class="mt-10 divide-y divide-line-soft border-y border-line-soft">
-            <div v-for="(f, i) in g.facts" :key="i" v-reveal="i % 3" class="grid grid-cols-[minmax(8rem,0.7fr)_1fr] gap-4 py-4">
+            <div v-for="(f, i) in g.facts" :key="i" v-reveal.left="i" class="grid grid-cols-[minmax(8rem,0.7fr)_1fr] gap-4 py-4">
               <dt class="label-caps pt-0.5 text-muted">
                 {{ f.label }}
               </dt>
@@ -205,7 +211,7 @@ useHead(() => ({
             </div>
           </dl>
         </div>
-        <div v-if="g.presskit" v-reveal="1" class="panel panel-gold self-start p-7 md:p-9">
+        <div v-if="g.presskit" v-reveal.pop="2" class="panel panel-gold self-start p-7 md:p-9">
           <Icon name="lucide:package-open" class="size-10 text-[var(--accent-2)]" aria-hidden="true" />
           <h3 class="mt-4 text-2xl font-black uppercase">
             {{ t('game.presskit') }}

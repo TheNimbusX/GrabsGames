@@ -77,32 +77,54 @@ def press_kit(name: str, files: list[tuple[Path, str]]) -> None:
 
 
 # ---------------------------------------------------------------- studio
+def favicons(logo: Path) -> None:
+    """Icons with only the hand from the studio logo (no lettering), cream on ink.
+    Small sizes get thicker lines so the hand still reads at 16-48 px."""
+    from PIL import ImageFilter
+
+    src = Image.open(logo).convert("RGBA")
+    hand = src.crop((622, 0, 1072, src.height))  # the hand sits right of the lettering
+    hand = hand.crop(hand.getbbox())
+    hand.save(out(ROOT / "tools" / "src" / "studio_hand.png"))
+
+    def icon(size: int, pad: float, thicken: int) -> Image.Image:
+        h = hand
+        if thicken:
+            alpha = h.split()[3].filter(ImageFilter.MaxFilter(thicken))
+            h = Image.merge("RGBA", (*Image.new("RGB", h.size, (246, 242, 232)).split(), alpha))
+        box = int(size * (1 - 2 * pad))
+        k = box / max(h.size)
+        h = h.resize((max(1, round(h.width * k)), max(1, round(h.height * k))), Image.LANCZOS)
+        bg = Image.new("RGBA", (size, size), (21, 10, 28, 255))
+        bg.alpha_composite(h, ((size - h.width) // 2, (size - h.height) // 2))
+        return bg
+
+    pub = ROOT / "frontend" / "public"
+    icon(48, 0.1, 13).save(out(pub / "favicon.png"))
+    icon(180, 0.16, 5).save(pub / "apple-touch-icon.png")
+    icon(512, 0.16, 3).save(pub / "icon-512.png")
+    icon(256, 0.08, 11).save(pub / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+    print("ico  favicon.ico, favicon.png, apple-touch-icon.png, icon-512.png")
+
+
 def studio() -> None:
     s = OWHAP_SRC / "Marketing" / "Studio"
     png(s / "grabs_games_logo_light_glow.png", PUBLIC / "studio" / "logo-glow.png", 900)
     png(s / "grabs_games_logo_light.png", PUBLIC / "studio" / "logo-light.png", 600)
-    sq = Image.open(s / "grabs_games_logo_square_512.png").convert("RGBA")
-    sq.resize((180, 180), Image.LANCZOS).save(out(ROOT / "frontend" / "public" / "apple-touch-icon.png"))
-    sq.resize((48, 48), Image.LANCZOS).save(out(ROOT / "frontend" / "public" / "favicon.png"))
-    sq.resize((48, 48), Image.LANCZOS).save(ROOT / "frontend" / "public" / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+    favicons(s / "grabs_games_logo_light.png")
     webp(OWHAP_SRC / "Marketing" / "Pitch" / "portrait_denis.png", STORAGE / "studio" / "founder.webp", 900)
 
 
 # ---------------------------------------------------------------- Olympus, We Have A Problem
 def owhap() -> None:
     g = STORAGE / "games" / "owhap"
-    layers = OWHAP_SRC / "Marketing" / "Steam" / "PSD_work" / "layers"
-    names = ["L0_sky", "L1_moon", "L2_clouds", "L3_constellation", "L4_kronos", "L5_olympus", "L6_army"]
-    for n in names:
-        webp(layers / f"{n}.png", PUBLIC / "owhap" / "parallax" / f"{n.split('_')[0].lower()}.webp", width=2464, pixel=True, lossless=True)
-
-    # Build the key art from its layers: the ready composite still carries the old "Defense of Olympus" logo.
+    # The flat art layer of the Steam capsule PSD: the whole picture without the logo and without
+    # the cut-out parallax layers (those have seams). Upscaled x2 with nearest neighbour to keep pixels sharp.
+    flat = OWHAP_SRC / "Marketing" / "Steam" / "PSD_work" / "main_capsule__Слой 1.png"
     composite = ROOT / "tools" / "src" / "owhap_keyart_2464.png"
-    art = None
-    for n in names:
-        layer = Image.open(layers / f"{n}.png").convert("RGBA")
-        art = layer if art is None else Image.alpha_composite(art, layer)
+    art = Image.open(flat).convert("RGB")
     art.resize((art.width * 2, art.height * 2), Image.NEAREST).save(composite)
+    webp(composite, PUBLIC / "hero" / "owhap.webp", 2464, quality=90)
     webp(composite, g / "hero.webp", 2464, quality=88)
     webp(composite, g / "cover.webp", 1232, quality=86)
     png(ROOT / "tools" / "src" / "owhap_logo_cut.png", g / "logo.png", 1200)
@@ -143,6 +165,7 @@ def olympus_games() -> None:
     plate = OG_SRC / "Marketing" / "Steam" / "Source" / "Plates" / "Hero.png"
     webp(plate, g / "hero.webp", 2560, quality=86)
     webp(plate, g / "cover.webp", 1600, quality=86)
+    webp(plate, PUBLIC / "hero" / "olympus-games.webp", 2560, quality=86)
 
     shots = [
         ui / "menu" / "lobby_play" / "Menu-2A.png",

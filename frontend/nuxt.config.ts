@@ -25,7 +25,10 @@ export default defineNuxtConfig({
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       ],
     },
-    pageTransition: { name: 'page', mode: 'out-in' },
+    // Page changes use the browser's View Transitions (see experimental.viewTransition), not a Vue fade.
+    pageTransition: false,
+    // 'always': also with reduced motion; the CSS then shortens it to a quick fade without movement.
+    viewTransition: { enabled: 'always' },
   },
 
   runtimeConfig: {
@@ -79,6 +82,10 @@ export default defineNuxtConfig({
     sources: ['/__sitemap__/urls'],
     exclude: ['/subscription', '/ru/subscription', '/es/subscription'],
   },
+
+  // The browser snapshots the old page and blends it into the new one when it is ready: no blank frames,
+  // no timers. Browsers without support just switch instantly.
+  experimental: { viewTransition: true },
 
   typescript: { strict: true },
 })

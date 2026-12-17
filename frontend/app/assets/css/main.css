@@ -17,7 +17,7 @@
   --color-line: #353587;
   --color-line-soft: #2a2950;
   --color-cream: #f6f2e8;
-  --color-muted: #b6b3d6;
+  --color-muted: #d2cfec;
   --color-magenta: #d03791;
   --color-magenta-hot: #fe6c90;
   --color-crimson: #c4222c;
@@ -240,7 +240,7 @@
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-muted);
+    color: color-mix(in srgb, var(--color-cream) 82%, transparent);
   }
 
   .field {
@@ -301,14 +301,70 @@
 @layer utilities {
   .reveal {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
-    transition: opacity 480ms ease-out, transform 480ms var(--ease-out-strong);
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 520ms ease-out,
+      transform 640ms var(--ease-out-strong),
+      clip-path 760ms var(--ease-out-strong);
     transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* Manga impact: comes in oversized and lands with a bounce. */
+  .reveal--slam {
+    transform: scale(1.7) translate3d(0, -6%, 0);
+    transform-origin: 15% 90%;
+    transition-duration: 260ms, 560ms;
+    transition-timing-function: ease-out, cubic-bezier(0.18, 1.6, 0.4, 1);
+  }
+
+  .reveal--left {
+    transform: translate3d(-80px, 0, 0) skewX(8deg);
+  }
+
+  .reveal--right {
+    transform: translate3d(80px, 0, 0) skewX(-8deg);
+  }
+
+  .reveal--pop {
+    transform: scale(0.8) rotate(-5deg);
+    transition-timing-function: ease-out, cubic-bezier(0.2, 1.7, 0.4, 1);
+  }
+
+  /* Diagonal panel wipe; the polygon leaves room for the hard offset shadow. */
+  .reveal--wipe {
+    opacity: 1;
+    transform: none;
+    clip-path: polygon(-6% -6%, -6% -6%, -40% 112%, -6% 112%);
   }
 
   .reveal.is-visible {
     opacity: 1;
     transform: none;
+  }
+
+  .reveal--wipe.is-visible {
+    clip-path: polygon(-6% -6%, 140% -6%, 112% 112%, -6% 112%);
+  }
+
+  /* Above-the-fold entrances: pure CSS, they start on first paint without waiting for JavaScript. */
+  .intro {
+    animation: gg-intro-up 640ms var(--ease-out-strong) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .intro--slam {
+    transform-origin: 15% 90%;
+    animation-name: gg-intro-slam;
+    animation-duration: 560ms;
+    animation-timing-function: cubic-bezier(0.18, 1.6, 0.4, 1);
+  }
+
+  .intro--left { animation-name: gg-intro-left; }
+  .intro--right { animation-name: gg-intro-right; }
+
+  .intro--pop {
+    animation-name: gg-intro-pop;
+    animation-timing-function: cubic-bezier(0.2, 1.7, 0.4, 1);
   }
 
   .lift {
@@ -332,6 +388,13 @@
   100% { translate: 0 0; }
 }
 
+@keyframes gg-intro-up { from { opacity: 0; transform: translate3d(0, 28px, 0); } }
+@keyframes gg-intro-slam { from { opacity: 0; transform: scale(1.7) translate3d(0, -6%, 0); } }
+@keyframes gg-intro-left { from { opacity: 0; transform: translate3d(-80px, 0, 0) skewX(8deg); } }
+@keyframes gg-intro-right { from { opacity: 0; transform: translate3d(80px, 0, 0) skewX(-8deg); } }
+@keyframes gg-intro-pop { from { opacity: 0; transform: scale(0.8) rotate(-5deg); } }
+@keyframes gg-intro-fade { from { opacity: 0; } }
+
 @keyframes gg-marquee {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
@@ -349,31 +412,53 @@
   50% { transform: translate3d(0, -8px, 0); }
 }
 
-.page-enter-active,
-.page-leave-active {
-  transition: opacity 300ms ease, transform 300ms var(--ease-out-strong);
+/* Page change: the old page fades out, the new one rises in. The nav keeps its own name so it stays still. */
+::view-transition-old(root) {
+  animation: gg-vt-out 200ms ease-in both;
 }
 
-.page-enter-from {
-  opacity: 0;
-  transform: translate3d(0, 12px, 0);
+::view-transition-new(root) {
+  animation: gg-vt-in 340ms var(--ease-out-strong) both;
 }
 
-.page-leave-to {
-  opacity: 0;
-  transform: translate3d(0, -8px, 0);
+@keyframes gg-vt-out {
+  to { opacity: 0; transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes gg-vt-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  /* Entrances stay, but short and calm; shaking, flicker, drifting and floating stop. */
+  .reveal,
+  .reveal--slam,
+  .reveal--left,
+  .reveal--right,
+  .reveal--pop {
+    transform: translate3d(0, 10px, 0);
+    transition-duration: 380ms;
+    transition-timing-function: ease-out;
   }
 
-  .reveal {
-    opacity: 1;
+  .intro {
+    animation-name: gg-intro-fade !important;
+    animation-duration: 300ms;
+    animation-timing-function: ease-out;
+  }
+
+  .shake-hover:hover,
+  .calm {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 120ms;
     transform: none;
   }
 }

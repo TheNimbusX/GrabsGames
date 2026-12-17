@@ -47,7 +47,7 @@ const year = new Date().getFullYear()
 
     <div class="border-t border-line-soft">
       <div class="container-gg flex flex-col items-start justify-between gap-3 py-6 text-xs text-muted sm:flex-row sm:items-center">
-        <p>© {{ year }} Grab's Games. {{ t('footer.rights') }} <span class="text-cream/60">{{ t('footer.note') }}</span></p>
+        <p>© {{ year }} Grab's Games. {{ t('footer.rights') }} <span class="text-cream/80">{{ t('footer.note') }}</span></p>
         <a href="#top" class="label-caps inline-flex items-center gap-2 hover:text-cream">
           {{ t('footer.top') }}
           <Icon name="lucide:arrow-up" aria-hidden="true" />

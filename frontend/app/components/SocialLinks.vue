@@ -5,7 +5,7 @@ withDefaults(defineProps<{ links: SocialLink[], size?: 'sm' | 'md' }>(), { size:
 </script>
 
 <template>
-  <ul class="flex flex-wrap gap-2.5">
+  <ul class="flex flex-wrap gap-2 sm:gap-2.5">
     <li v-for="link in links" :key="link.url">
       <a
         :href="link.url"
@@ -14,7 +14,7 @@ withDefaults(defineProps<{ links: SocialLink[], size?: 'sm' | 'md' }>(), { size:
         :aria-label="`${link.label} (${link.platform})`"
         :title="link.label"
         class="social shake-hover"
-        :class="size === 'sm' ? 'size-10' : 'size-12'"
+        :class="size === 'sm' ? 'size-10' : 'size-11 sm:size-12'"
       >
         <SocialIcon :platform="link.platform" class="size-[45%]" />
       </a>

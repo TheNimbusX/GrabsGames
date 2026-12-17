@@ -114,6 +114,15 @@ const attrs = computed(() => {
   background: color-mix(in srgb, var(--color-cream) 10%, transparent);
 }
 
+/* Phones: full-width buttons, text may wrap; the width leaves room for the slant and the shadow. */
+@media (max-width: 639px) {
+  .gg-btn {
+    width: calc(100% - 10px);
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 .is-disabled {
   opacity: 0.55;
   pointer-events: none;

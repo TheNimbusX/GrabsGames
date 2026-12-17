@@ -60,7 +60,7 @@ onBeforeUnmount(() => {
 <template>
   <div>
     <ul class="gallery">
-      <li v-for="(src, i) in images" :key="src" v-reveal="(i % 4)" class="gallery__item" :class="`g${i % 6}`">
+      <li v-for="(src, i) in images" :key="src" v-reveal.pop="(i % 4)" class="gallery__item" :class="`g${i % 6}`">
         <button type="button" class="size-full" :aria-label="t('lightbox.open', { n: i + 1 })" @click="open(i)">
           <img :src="src" :alt="`${title}, ${i + 1}`" loading="lazy" decoding="async" class="size-full object-cover">
         </button>

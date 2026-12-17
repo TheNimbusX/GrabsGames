@@ -24,7 +24,7 @@ class StudioProfileForm
         return $schema->components([
             Section::make('Home page hero')->schema([
                 T::tabs('Hero', [
-                    T::text('hero_title', 'Hero title'),
+                    T::textarea('hero_title', 'Hero title: line 1 white, line 2 gold', 2),
                     T::textarea('hero_text', 'Hero text', 3),
                 ]),
             ]),

@@ -62,8 +62,10 @@ watch(open, (v) => {
       </button>
     </div>
 
-    <Transition name="drawer">
-      <div v-if="open" id="mobile-menu" class="drawer md:hidden">
+    <!-- Teleported: the bar's backdrop-filter would otherwise become the containing block of this fixed panel. -->
+    <Teleport to="body">
+      <Transition name="drawer">
+        <div v-if="open" id="mobile-menu" class="drawer md:hidden">
         <div class="speed-lines absolute inset-0 opacity-60" style="--sx: 100%; --sy: 0%" aria-hidden="true" />
         <nav class="relative flex flex-col gap-2 p-6" aria-label="Mobile">
           <NuxtLink v-for="(l, i) in links" :key="l.label" :to="l.to" class="drawer-link" :style="{ '--i': i }">
@@ -73,8 +75,9 @@ watch(open, (v) => {
             <LangSwitch />
           </div>
         </nav>
-      </div>
-    </Transition>
+        </div>
+      </Transition>
+    </Teleport>
   </header>
 </template>
 
@@ -89,6 +92,7 @@ watch(open, (v) => {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 100;
+  view-transition-name: site-nav;
   transition: background-color 250ms, border-color 250ms, backdrop-filter 250ms;
   border-bottom: 1px solid transparent;
   /* Keeps the links readable over bright key art before the bar turns solid. */

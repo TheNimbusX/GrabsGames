@@ -12,11 +12,19 @@ const games = computed(() => site.value?.games || [])
 const demoUrl = computed(() => games.value.find(g => g.links.itch)?.links.itch)
 const posts = computed(() => news.value?.data || [])
 
-// "Small studio. Big myths." -> two lines, the second one glowing.
+// Hero background: the key art of each game, cross-fading. Order follows the games list.
+const heroArt: Record<string, { src: string, pixel?: boolean, position?: string }> = {
+  'olympus-we-have-a-problem': { src: '/media/hero/owhap.webp', pixel: true, position: '68% 40%' },
+  'olympus-games': { src: '/media/hero/olympus-games.webp', position: '55% 40%' },
+}
+const slides = computed(() => games.value.map(g => heroArt[g.slug] || { src: g.heroImage || g.cover || '' }).filter(s => s.src))
+const activeSlide = ref(0)
+
+// Hero title from the admin: line 1 is the big white name, line 2 the gold subtitle.
 const titleParts = computed(() => {
-  const title = site.value?.hero.title || 'GrabsGames'
-  const parts = title.split(/(?<=[.!?])\s+/)
-  return parts.length > 1 ? [parts[0], parts.slice(1).join(' ')] : [title, '']
+  const title = (site.value?.hero.title || "Grab's Games").trim()
+  const [first, ...rest] = title.split(/\r?\n/)
+  return [first!.trim(), rest.join(' ').trim()]
 })
 
 useSeoMeta({
@@ -47,23 +55,19 @@ useHead(() => ({
   <div>
     <!-- HERO -->
     <section class="hero grain" aria-labelledby="hero-title">
-      <HeroParallax />
+      <HeroSlides v-model="activeSlide" :slides="slides" />
       <div class="hero__shade" aria-hidden="true" />
-      <div class="speed-lines hero__lines" style="--sx: 70%; --sy: 38%" aria-hidden="true" />
+      <div class="speed-lines hero__lines calm" style="--sx: 70%; --sy: 38%" aria-hidden="true" />
 
       <div class="container-gg relative z-10 flex min-h-dvh flex-col justify-center pb-28 pt-28 md:pb-32">
-        <p v-reveal class="hero__label label-caps">
-          <span class="dot" aria-hidden="true" />
-          {{ t('hero.label') }}
-        </p>
-        <h1 id="hero-title" class="display-xl mt-6 max-w-[14ch]">
-          <span v-reveal="1" class="block">{{ titleParts[0] }}</span>
-          <span v-if="titleParts[1]" v-reveal="2" class="glow-gold block">{{ titleParts[1] }}</span>
+        <h1 id="hero-title">
+          <span class="hero__name intro intro--slam block" style="--d: 150ms">{{ titleParts[0] }}</span>
+          <span v-if="titleParts[1]" class="hero__sub glow-gold intro intro--slam block" style="--d: 450ms">{{ titleParts[1] }}</span>
         </h1>
-        <p v-if="site?.hero.text" v-reveal="3" class="mt-6 max-w-[48ch] text-lg text-cream/90 md:text-xl">
+        <p v-if="site?.hero.text" class="hero__text intro mt-6 max-w-[48ch] text-base text-cream md:text-xl" style="--d: 700ms">
           {{ site.hero.text }}
         </p>
-        <div v-reveal="4" class="mt-10 flex flex-wrap gap-5">
+        <div class="intro intro--pop mt-10 flex flex-wrap gap-5" style="--d: 900ms">
           <UiButton :to="localePath('/') + '#games'" size="lg" icon="lucide:arrow-down-right">
             {{ t('hero.ourGames') }}
           </UiButton>
@@ -72,17 +76,24 @@ useHead(() => ({
           </UiButton>
         </div>
 
-        <ul v-if="games.length" v-reveal="5" class="hero__games" :aria-label="t('nav.games')">
-          <li v-for="g in games" :key="g.slug">
-            <NuxtLink :to="localePath(`/games/${g.slug}`)" class="hero__game shake-hover">
+        <ul v-if="games.length" class="hero__games intro intro--right" style="--d: 1100ms" :aria-label="t('nav.games')">
+          <li v-for="(g, i) in games" :key="g.slug">
+            <NuxtLink
+              :to="localePath(`/games/${g.slug}`)"
+              class="hero__game"
+              :class="{ 'is-active': i === activeSlide }"
+              @mouseenter="activeSlide = i"
+              @focus="activeSlide = i"
+            >
               <img v-if="g.logo" :src="g.logo" :alt="g.title" class="h-9 w-auto md:h-11">
               <span v-if="g.release" class="label-caps text-[0.65rem] text-cream/80">{{ g.release }}</span>
+              <span v-if="i === activeSlide" :key="`bar-${activeSlide}`" class="hero__bar" aria-hidden="true" />
             </NuxtLink>
           </li>
         </ul>
       </div>
 
-      <a href="#games" class="hero__scroll label-caps" :aria-label="t('hero.scroll')">
+      <a href="#games" class="hero__scroll label-caps calm" :aria-label="t('hero.scroll')">
         <span>{{ t('hero.scroll') }}</span>
         <Icon name="lucide:chevrons-down" class="size-5" aria-hidden="true" />
       </a>
@@ -98,7 +109,7 @@ useHead(() => ({
       <div class="container-gg relative">
         <SectionHeading id="games-title" index="01" :kicker="t('games.kicker')" :title="t('games.title')" />
         <div class="mt-14 grid gap-10 md:grid-cols-12 md:gap-8">
-          <div v-for="(g, i) in games" :key="g.slug" v-reveal="i" :class="i === 0 ? 'md:col-span-7' : 'md:col-span-5 md:mt-28'">
+          <div v-for="(g, i) in games" :key="g.slug" v-reveal.left="i * 2" :class="i === 0 ? 'md:col-span-7' : 'md:col-span-5 md:mt-28'">
             <GameCard :game="g" :size="i === 0 ? 'lg' : 'md'" />
           </div>
         </div>
@@ -141,14 +152,14 @@ useHead(() => ({
           <p v-reveal class="label-caps mb-3 text-[#160a1a]/80">
             {{ t('subscribe.kicker') }}
           </p>
-          <h2 id="subscribe-title" v-reveal="1" class="display-lg text-[#160a1a]">
+          <h2 id="subscribe-title" v-reveal.slam="1" class="display-lg text-[#160a1a]">
             {{ t('subscribe.title') }}
           </h2>
           <p v-reveal="2" class="mt-4 max-w-[42ch] text-lg font-medium text-[#160a1a]/85">
             {{ t('subscribe.text') }}
           </p>
         </div>
-        <div v-reveal="2" class="subscribe__box">
+        <div v-reveal.right="2" class="subscribe__box">
           <SubscribeForm source="home" />
         </div>
       </div>
@@ -162,14 +173,14 @@ useHead(() => ({
           <p v-reveal="2" class="mt-6 max-w-[40ch] text-lg text-cream/85">
             {{ t('contact.text') }}
           </p>
-          <div v-reveal="3" class="mt-10">
+          <div v-reveal.pop="3" class="mt-10">
             <p class="label-caps mb-4 text-muted">
               {{ t('footer.follow') }}
             </p>
             <SocialLinks :links="site?.socials || []" />
           </div>
         </div>
-        <div v-reveal="1">
+        <div v-reveal.right="1">
           <ContactForm />
         </div>
       </div>
@@ -190,14 +201,14 @@ useHead(() => ({
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(15, 16, 28, 0.92) 0%, rgba(15, 16, 28, 0.65) 38%, rgba(15, 16, 28, 0) 70%),
+    linear-gradient(90deg, rgba(15, 16, 28, 0.94) 0%, rgba(15, 16, 28, 0.78) 40%, rgba(15, 16, 28, 0) 72%),
     linear-gradient(180deg, rgba(15, 16, 28, 0.35) 0%, rgba(15, 16, 28, 0) 25%, rgba(15, 16, 28, 0) 70%, var(--color-ink) 100%);
 }
 
 @media (max-width: 767px) {
   .hero__shade {
     background:
-      linear-gradient(180deg, rgba(15, 16, 28, 0.55) 0%, rgba(15, 16, 28, 0.35) 45%, rgba(15, 16, 28, 0.75) 80%, var(--color-ink) 100%);
+      linear-gradient(180deg, rgba(15, 16, 28, 0.78) 0%, rgba(15, 16, 28, 0.7) 55%, rgba(15, 16, 28, 0.85) 80%, var(--color-ink) 100%);
   }
 }
 
@@ -207,6 +218,35 @@ useHead(() => ({
   z-index: 1;
   opacity: 0.55;
   animation: gg-flicker 2.6s steps(3, end) infinite;
+}
+
+.hero__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 10vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-shadow: 0 6px 0 rgba(7, 7, 14, 0.55);
+}
+
+.hero__sub {
+  margin-top: 1rem;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.hero__text {
+  text-shadow: 0 2px 10px rgba(7, 7, 14, 0.85);
+}
+
+.hero__sub {
+  text-shadow: 0 2px 0 rgba(7, 7, 14, 0.6), 0 0 18px color-mix(in srgb, var(--accent-2) 45%, transparent);
 }
 
 .hero__label {
@@ -248,8 +288,38 @@ useHead(() => ({
   transition: background-color 200ms;
 }
 
-.hero__game:hover {
+.hero__game {
+  position: relative;
+  overflow: hidden;
+  opacity: 0.7;
+  transition: background-color 200ms, opacity 300ms, border-color 300ms;
+}
+
+.hero__game:hover,
+.hero__game.is-active {
+  opacity: 1;
   background: color-mix(in srgb, var(--color-ink) 80%, transparent);
+}
+
+.hero__game.is-active {
+  border-left-color: var(--accent-2);
+}
+
+/* Countdown to the next key art. */
+.hero__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent-2);
+  transform-origin: left;
+  animation: hero-bar 7s linear both;
+}
+
+@keyframes hero-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .hero__scroll {
