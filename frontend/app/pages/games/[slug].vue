@@ -173,8 +173,8 @@ useHead(() => ({
       <div class="container-gg">
         <SectionHeading id="loops-title" index="04" :title="t('game.loops')" />
         <div class="loops mt-12">
-          <figure v-for="(l, i) in g.loops" :key="l.src" v-reveal.wipe="i * 2" class="loop">
-            <div class="media-frame aspect-video">
+          <figure v-for="(l, i) in g.loops" :key="l.src" class="loop">
+            <div v-reveal.wipe="i * 2" class="media-frame aspect-video">
               <LoopVideo :src="l.src" :poster="l.poster" :label="l.caption || g.title" />
             </div>
             <figcaption v-if="l.caption" class="label-caps mt-3 text-cream/75">

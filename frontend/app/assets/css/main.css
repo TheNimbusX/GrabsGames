@@ -304,8 +304,7 @@
     transform: translate3d(0, 28px, 0);
     transition:
       opacity 520ms ease-out,
-      transform 640ms var(--ease-out-strong),
-      clip-path 760ms var(--ease-out-strong);
+      transform 640ms var(--ease-out-strong);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
@@ -330,20 +329,35 @@
     transition-timing-function: ease-out, cubic-bezier(0.2, 1.7, 0.4, 1);
   }
 
-  /* Diagonal panel wipe; the polygon leaves room for the hard offset shadow. */
+  /* Panel wipe: a slanted cover slides off the media. The media itself is never clipped, so videos
+     inside stay "visible" to IntersectionObserver and start playing. Use on an overflow-hidden frame. */
   .reveal--wipe {
+    position: relative;
     opacity: 1;
     transform: none;
-    clip-path: polygon(-6% -6%, -6% -6%, -40% 112%, -6% 112%);
+  }
+
+  .reveal--wipe::after {
+    content: "";
+    position: absolute;
+    inset: -2px -30% -2px -2px;
+    z-index: 2;
+    pointer-events: none;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    transform: translate3d(0, 0, 0) skewX(-12deg);
+    transform-origin: left;
+    transition: transform 820ms var(--ease-out-strong);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal--wipe.is-visible::after {
+    transform: translate3d(105%, 0, 0) skewX(-12deg);
   }
 
   .reveal.is-visible {
     opacity: 1;
     transform: none;
-  }
-
-  .reveal--wipe.is-visible {
-    clip-path: polygon(-6% -6%, 140% -6%, 112% 112%, -6% 112%);
   }
 
   /* Above-the-fold entrances: pure CSS, they start on first paint without waiting for JavaScript. */
