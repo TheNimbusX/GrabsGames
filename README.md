@@ -76,6 +76,32 @@ bash tools/deploy.sh --media    # плюс арт, видео и пресс-ки
 
 Контент, загруженный через админку на сервере, живёт только там: `--media` его не стирает, но и не скачивает.
 
+## Бэкапы
+
+Каждую ночь в 03:30 (UTC) сервер сам делает архив `/var/backups/grabsgames/grabsgames-ГГГГ-ММ-ДД.tar.gz`:
+база (снимок SQLite с проверкой целостности), всё загруженное через админку (без кеша картинок) и `.env`.
+Хранятся 14 последних. Скрипт и таймер: `deploy/grabsgames-backup.*`.
+
+Забрать свежий архив к себе на компьютер (хранятся 10 последних в `~/Backups/grabsgames`):
+
+```
+bash tools/pull-backup.sh
+```
+
+Сделать бэкап сразу: `ssh grabsgames systemctl start grabsgames-backup`.
+
+Восстановление на сервере:
+
+```
+ssh grabsgames
+systemctl stop grabsgames-web grabsgames-queue
+cd /tmp && tar -xzf /var/backups/grabsgames/grabsgames-ДАТА.tar.gz
+cp database.sqlite /var/www/grabsgames/backend/database/database.sqlite
+cp -r public/. /var/www/grabsgames/backend/storage/app/public/
+chown -R grabs:grabs /var/www/grabsgames/backend
+systemctl start grabsgames-web grabsgames-queue
+```
+
 ## Проверки
 
 ```

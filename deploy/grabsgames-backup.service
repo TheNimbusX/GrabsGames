@@ -1,0 +1,9 @@
+# /etc/systemd/system/grabsgames-backup.service
+[Unit]
+Description=GrabsGames nightly backup (database, uploads, .env)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/grabsgames-backup
+Nice=10
+IOSchedulingClass=idle

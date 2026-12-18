@@ -1,0 +1,11 @@
+# /etc/systemd/system/grabsgames-backup.timer
+[Unit]
+Description=Run the GrabsGames backup every night
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
