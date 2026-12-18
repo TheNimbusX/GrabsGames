@@ -324,6 +324,11 @@
     transform: translate3d(80px, 0, 0) skewX(-8deg);
   }
 
+  @media (max-width: 767px) {
+    .reveal--left { transform: translate3d(-32px, 0, 0) skewX(6deg); }
+    .reveal--right { transform: translate3d(32px, 0, 0) skewX(-6deg); }
+  }
+
   .reveal--pop {
     transform: scale(0.8) rotate(-5deg);
     transition-timing-function: ease-out, cubic-bezier(0.2, 1.7, 0.4, 1);
