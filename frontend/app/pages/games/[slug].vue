@@ -99,6 +99,9 @@ useHead(() => ({
           <UiButton v-else to="#follow" size="lg" icon-left="lucide:bell">
             {{ t('games.subscribe') }}
           </UiButton>
+          <UiButton v-if="g.trailer" to="#trailer" variant="gold" size="lg" icon-left="lucide:play">
+            {{ t('game.watchTrailer') }}
+          </UiButton>
           <UiButton v-if="g.links.itch" :href="g.links.itch" variant="gold" size="lg" icon-left="simple-icons:itchdotio">
             {{ t('games.demo') }}
           </UiButton>
@@ -110,6 +113,16 @@ useHead(() => ({
           <Icon name="simple-icons:steam" aria-hidden="true" />
           {{ t('games.steamSoon') }}
         </p>
+      </div>
+    </section>
+
+    <!-- TRAILER -->
+    <section v-if="g.trailer" id="trailer" class="section-gap pb-0" aria-labelledby="trailer-title">
+      <div class="container-gg">
+        <SectionHeading id="trailer-title" :kicker="g.title" :title="t('game.trailer')" />
+        <div v-reveal.pop="1" class="mx-auto mt-12 max-w-5xl">
+          <TrailerPlayer :src="g.trailer.src" :poster="g.trailer.poster" :title="g.title" />
+        </div>
       </div>
     </section>
 

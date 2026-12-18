@@ -63,6 +63,9 @@ class GameForm
                 $media('hero_image', 'Hero image (wide)'),
                 FileUpload::make('hero_video')->label('Hero video loop (mp4)')->disk('public')->directory('games/video')
                     ->acceptedFileTypes(['video/mp4', 'video/webm'])->maxSize(30720),
+                FileUpload::make('trailer')->label('Trailer (mp4, plays with sound on click)')->disk('public')->directory('games/trailer')
+                    ->acceptedFileTypes(['video/mp4', 'video/webm'])->maxSize(122880),
+                FileUpload::make('trailer_poster')->label('Trailer poster')->disk('public')->directory('games/trailer')->image(),
                 FileUpload::make('screenshots')->label('Screenshots')->disk('public')->directory('games/shots')
                     ->image()->multiple()->reorderable()->maxSize(12288)->columnSpanFull(),
                 FileUpload::make('presskit')->label('Press kit (zip)')->disk('public')->directory('games/presskit')

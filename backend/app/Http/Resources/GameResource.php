@@ -53,6 +53,10 @@ class GameResource extends JsonResource
             'coverMedium' => Media::sized($this->cover, 960),
             'heroImage' => Media::url($this->hero_image),
             'heroVideo' => Media::url($this->hero_video),
+            'trailer' => $this->trailer ? [
+                'src' => Media::url($this->trailer),
+                'poster' => Media::sized($this->trailer_poster, 1280),
+            ] : null,
             'loops' => collect($this->loops ?? [])->map(fn ($l) => [
                 'src' => Media::url($l['src'] ?? null),
                 'poster' => Media::sized($l['poster'] ?? null, 960),

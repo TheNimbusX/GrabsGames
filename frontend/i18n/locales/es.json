@@ -102,7 +102,9 @@
     "play": "Reproducir vídeo",
     "pause": "Pausar vídeo",
     "follow": "Sigue el juego",
-    "classified": "Alto secreto"
+    "classified": "Alto secreto",
+    "trailer": "Tráiler",
+    "watchTrailer": "Ver el tráiler"
   },
   "lightbox": {
     "open": "Abrir captura {n}",

@@ -51,6 +51,9 @@ const to = computed(() => localePath(`/games/${props.game.slug}`))
         <UiButton v-else-if="game.links.itch" :href="game.links.itch" variant="ghost" icon-left="simple-icons:itchdotio">
           {{ t('games.demo') }}
         </UiButton>
+        <UiButton v-else-if="game.trailer" :to="`${to}#trailer`" variant="ghost" icon-left="lucide:play">
+          {{ t('game.trailer') }}
+        </UiButton>
       </div>
     </div>
   </article>

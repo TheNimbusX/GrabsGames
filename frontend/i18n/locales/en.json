@@ -102,7 +102,9 @@
     "play": "Play video",
     "pause": "Pause video",
     "follow": "Follow the game",
-    "classified": "Classified"
+    "classified": "Classified",
+    "trailer": "Trailer",
+    "watchTrailer": "Watch the trailer"
   },
   "lightbox": {
     "open": "Open screenshot {n}",

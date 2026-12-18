@@ -28,6 +28,7 @@ export interface GameBrief {
   coverMedium: string | null
   heroImage: string | null
   heroVideo: string | null
+  trailer: { src: string, poster: string | null } | null
   loops: Loop[]
 }
 
