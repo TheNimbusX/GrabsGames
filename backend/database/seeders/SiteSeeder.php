@@ -45,19 +45,19 @@ class SiteSeeder extends Seeder
             'founder_name' => 'Denis Grab',
             'founder_role' => self::t('Founder, game developer', 'Основатель, разработчик игр', 'Fundador, desarrollador de juegos'),
             'founder_bio' => self::t(
-                "Hi, I'm Denis. Three years ago I opened Unity to make one small game and never closed it again. Grab's Games is me plus a few freelance artists and composers I love working with.\n\n"
+                "Hi, I'm Denis. I've been making games since 2023, and I'm based in Barcelona. Grab's Games is me plus a few freelance artists and composers I love working with.\n\n"
                 ."I make the games I want to play myself: loud, a bit silly, with myths that fight back. Olympus, We Have A Problem started as an experiment with a thousand enemies on screen and grew into a full roguelite with a publisher behind it. Olympus Games is its bright opposite: a party game where the bored gods of Olympus hold their own Games for cube people.\n\n"
                 ."I write the code, design the systems, draw a lot of the pixels and write music. Players, press and publishers: write to me, I read every message.",
-                "Привет, я Денис. Три года назад я открыл Unity, чтобы сделать одну маленькую игру, и так его и не закрыл. Grab's Games: это я и несколько художников и композиторов на фрилансе, с которыми я обожаю работать.\n\n"
-                .'Я делаю игры, в которые хочу играть сам: громкие, немного дурацкие, с мифами, которые дают сдачи. Olympus, We Have A Problem начиналась как эксперимент с тысячей врагов на экране и выросла в полноценный roguelite с издателем. Olympus Games: её яркая противоположность, пати-игра, где заскучавшие боги Олимпа устраивают свои Игры для кубических людей.'."\n\n"
-                .'Я пишу код, придумываю системы, рисую много пикселей и пишу музыку. Игроки, пресса и издатели: пишите, я читаю каждое сообщение.',
-                "Hola, soy Denis. Hace tres años abrí Unity para hacer un juego pequeño y ya no lo cerré. Grab's Games soy yo y algunos artistas y compositores freelance con los que me encanta trabajar.\n\n"
+                "Привет, я Денис. С 2023 года занимаюсь разработкой. Территориально нахожусь в Барселоне. Grab's Games: это я и несколько художников и композиторов на фрилансе, с которыми я обожаю работать.\n\n"
+                ."Я делаю игры, в которые хочу играть сам: громкие, немного дурацкие, с мифами, которые дают сдачи. Olympus, We Have A Problem начиналась как эксперимент с тысячей врагов на экране и выросла в полноценный roguelite с издателем. Olympus Games: её яркая противоположность, пати-игра, где заскучавшие боги Олимпа устраивают свои Игры для кубических людей.\n\n"
+                ."Я пишу код, придумываю системы, рисую много пикселей и пишу музыку. Игроки, пресса и издатели: пишите, я читаю каждое сообщение.",
+                "Hola, soy Denis. Hago juegos desde 2023 y vivo en Barcelona. Grab's Games soy yo y algunos artistas y compositores freelance con los que me encanta trabajar.\n\n"
                 ."Hago los juegos a los que quiero jugar: ruidosos, un poco locos, con mitos que devuelven el golpe. Olympus, We Have A Problem empezó como un experimento con mil enemigos en pantalla y creció hasta ser un roguelite completo con editora. Olympus Games es su opuesto luminoso: un party game donde los aburridos dioses del Olimpo organizan sus propios Juegos para gente de cubos.\n\n"
-                .'Escribo el código, diseño los sistemas, dibujo muchos píxeles y compongo música. Jugadores, prensa y editoras: escribidme, leo todos los mensajes.',
+                ."Escribo el código, diseño los sistemas, dibujo muchos píxeles y compongo música. Jugadores, prensa y editoras: escribidme, leo todos los mensajes.",
             ),
             'founder_photo' => 'studio/founder.webp',
             'founder_facts' => [
-                ['value' => self::t('3 years', '3 года', '3 años'), 'label' => self::t('in game development', 'в геймдеве', 'haciendo juegos')],
+                ['value' => self::t('3 years', '3 года', '3 años'), 'label' => self::t('in development', 'в разработке', 'en desarrollo')],
                 ['value' => self::t('2 games', '2 игры', '2 juegos'), 'label' => self::t('coming in 2027', 'выходят в 2027', 'llegan en 2027')],
             ],
             'ticker' => [

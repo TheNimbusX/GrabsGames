@@ -14,6 +14,10 @@ const year = new Date().getFullYear()
         <p class="mt-4 max-w-xs text-sm text-muted">
           {{ t('meta.description') }}
         </p>
+        <p class="label-caps mt-4 inline-flex items-center gap-2 text-cream/85">
+          <Icon name="lucide:map-pin" class="size-4 text-[var(--accent-2)]" aria-hidden="true" />
+          {{ t('meta.location') }}
+        </p>
       </div>
 
       <nav aria-label="Footer" class="flex flex-col gap-2 text-sm">

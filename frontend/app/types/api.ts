@@ -38,7 +38,7 @@ export interface GameFull extends GameBrief {
   screenshotThumbs: string[]
   features: { title: string | null, text: string | null, media: string | null }[]
   highlightsTitle: string | null
-  highlights: { name: string | null, note: string | null, image: string | null }[]
+  highlights: { name: string | null, note: string | null, image: string | null, secret?: boolean }[]
   facts: { label: string | null, value: string | null }[]
   presskit: string | null
 }

@@ -160,9 +160,10 @@ useHead(() => ({
       <div class="container-gg">
         <SectionHeading id="hl-title" index="03" :kicker="g.title" :title="g.highlightsTitle || ''" />
         <ul class="hl-grid mt-14" :class="{ 'has-images': g.highlights.some(h => h.image) }">
-          <li v-for="(h, i) in g.highlights" :key="i" v-reveal.pop="i % 4" class="hl shake-hover">
+          <li v-for="(h, i) in g.highlights" :key="i" v-reveal.pop="i % 4" class="hl shake-hover" :class="{ 'is-secret': h.secret }">
             <div v-if="h.image" class="hl__img">
-              <img :src="h.image" :alt="h.name || ''" loading="lazy" class="size-full object-cover">
+              <img :src="h.image" :alt="h.secret ? '' : h.name || ''" loading="lazy" class="size-full object-cover">
+              <span v-if="h.secret" class="hl__stamp" aria-hidden="true">{{ t('game.classified') }}</span>
             </div>
             <div class="hl__body">
               <span class="hl__index" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
@@ -425,6 +426,37 @@ useHead(() => ({
 
 .hl:hover .hl__img img {
   transform: scale(1.06);
+}
+
+.hl__img {
+  position: relative;
+}
+
+/* Classified discipline: pixelated picture under a rubber stamp. */
+.hl__stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0.35rem 0.9rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(0.9rem, 1.6vw, 1.25rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff4d5e;
+  border: 3px solid #ff4d5e;
+  background: rgba(15, 16, 28, 0.55);
+  transform: translate(-50%, -50%) rotate(-12deg);
+  box-shadow: 0 0 0 2px rgba(15, 16, 28, 0.55);
+  white-space: nowrap;
+}
+
+.hl.is-secret .hl__name {
+  letter-spacing: 0.04em;
+}
+
+.hl.is-secret .hl__body p:last-child {
+  font-style: italic;
 }
 
 .hl__body {

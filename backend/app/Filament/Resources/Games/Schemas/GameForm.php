@@ -89,6 +89,7 @@ class GameForm
                     $localized('name', 'Name'),
                     $localized('note', 'Note'),
                     FileUpload::make('image')->disk('public')->directory('games/highlights')->image(),
+                    Toggle::make('secret')->label('Classified: show a "secret" stamp (use an already blurred picture)'),
                 ])->reorderable()->collapsible()->grid(2),
             ]),
             Section::make('Fact sheet')->collapsed()->schema([

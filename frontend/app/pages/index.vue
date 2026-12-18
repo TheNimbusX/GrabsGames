@@ -42,6 +42,7 @@ useHead(() => ({
       'url': config.public.siteUrl,
       'logo': `${config.public.siteUrl}/media/studio/logo-glow.png`,
       'founder': site.value?.founder.name ? { '@type': 'Person', 'name': site.value.founder.name } : undefined,
+      'address': { '@type': 'PostalAddress', 'addressLocality': 'Barcelona', 'addressCountry': 'ES' },
       'sameAs': (site.value?.socials || []).map(s => s.url),
     }),
   }],
@@ -169,6 +170,10 @@ useHead(() => ({
           <SectionHeading id="contact-title" index="04" :kicker="t('contact.kicker')" :title="t('contact.title')" />
           <p v-reveal="2" class="mt-6 max-w-[40ch] text-lg text-cream/85">
             {{ t('contact.text') }}
+          </p>
+          <p v-reveal="2" class="label-caps mt-4 inline-flex items-center gap-2 text-cream/85">
+            <Icon name="lucide:map-pin" class="size-4 text-[var(--accent-2)]" aria-hidden="true" />
+            {{ t('meta.location') }}
           </p>
           <div v-if="publisher" v-reveal="3" class="publisher-note">
             <PublisherBadge :publisher="publisher" size="sm" :label="false" />

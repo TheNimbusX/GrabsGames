@@ -1,7 +1,8 @@
 {
   "meta": {
     "tagline": "Estudio de videojuegos indie",
-    "description": "Grab's Games es un estudio indie que crea juegos ruidosos y míticos para PC: Olympus, We Have A Problem y Olympus Games."
+    "description": "Grab's Games es un estudio indie que crea juegos ruidosos y míticos para PC: Olympus, We Have A Problem y Olympus Games.",
+    "location": "Barcelona, España"
   },
   "nav": {
     "games": "Juegos",
@@ -22,7 +23,7 @@
   },
   "games": {
     "kicker": "Juegos",
-    "title": "Dos juegos. Una montaña.",
+    "title": "Juegos sobre los mitos de la Antigua Grecia",
     "explore": "Ver el juego",
     "demo": "Demo gratis",
     "wishlist": "Añadir a deseados en Steam",
@@ -100,7 +101,8 @@
     "other": "También del estudio",
     "play": "Reproducir vídeo",
     "pause": "Pausar vídeo",
-    "follow": "Sigue el juego"
+    "follow": "Sigue el juego",
+    "classified": "Alto secreto"
   },
   "lightbox": {
     "open": "Abrir captura {n}",
@@ -140,7 +142,7 @@
   },
   "privacy": {
     "title": "Política de privacidad",
-    "updated": "Última actualización: 17 de diciembre de 2026",
+    "updated": "Última actualización: 18 de diciembre de 2026",
     "intro": "Esta web pertenece a Grab's Games (Denis Grab). Recogemos lo mínimo posible y nunca vendemos ni compartimos tus datos.",
     "sections": [
       {
@@ -156,8 +158,8 @@
         "text": "Usamos doble confirmación: recibes un correo y la suscripción solo empieza cuando la confirmas. Cada correo incluye un enlace para darte de baja con un clic."
       },
       {
-        "title": "Cookies y seguimiento",
-        "text": "Sin analítica, sin anuncios, sin píxeles de seguimiento. La web guarda una sola cookie técnica con el idioma elegido."
+        "title": "Cookies y estadísticas",
+        "text": "Sin anuncios, sin píxeles de seguimiento y sin analítica de terceros. Contamos las visitas nosotros mismos y sin cookies: qué página se abrió, desde qué web llegó la visita, el idioma del sitio y el tipo de dispositivo (móvil, tableta u ordenador). No guardamos direcciones IP y no es posible reconocer a un mismo visitante de un día para otro. Si tu navegador envía Do Not Track o Global Privacy Control, la visita no se cuenta. La web guarda una sola cookie técnica con el idioma elegido."
       },
       {
         "title": "Cuánto tiempo",

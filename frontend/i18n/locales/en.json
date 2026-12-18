@@ -1,7 +1,8 @@
 {
   "meta": {
     "tagline": "Indie game studio",
-    "description": "Grab's Games is an indie studio making loud, mythic games for PC: Olympus, We Have A Problem and Olympus Games."
+    "description": "Grab's Games is an indie studio making loud, mythic games for PC: Olympus, We Have A Problem and Olympus Games.",
+    "location": "Barcelona, Spain"
   },
   "nav": {
     "games": "Games",
@@ -22,7 +23,7 @@
   },
   "games": {
     "kicker": "Games",
-    "title": "Two games. One mountain.",
+    "title": "Games about the myths of Ancient Greece",
     "explore": "Explore the game",
     "demo": "Free demo",
     "wishlist": "Wishlist on Steam",
@@ -100,7 +101,8 @@
     "other": "Also from the studio",
     "play": "Play video",
     "pause": "Pause video",
-    "follow": "Follow the game"
+    "follow": "Follow the game",
+    "classified": "Classified"
   },
   "lightbox": {
     "open": "Open screenshot {n}",
@@ -140,7 +142,7 @@
   },
   "privacy": {
     "title": "Privacy policy",
-    "updated": "Last updated: 17 December 2026",
+    "updated": "Last updated: 18 December 2026",
     "intro": "This site belongs to Grab's Games (Denis Grab). We collect as little as possible and never sell or share your data.",
     "sections": [
       {
@@ -156,8 +158,8 @@
         "text": "We use double opt-in: you get an email and the subscription starts only after you confirm it. Every email has an unsubscribe link that works in one click."
       },
       {
-        "title": "Cookies and tracking",
-        "text": "No analytics, no ads, no tracking pixels. The site stores one technical cookie with your chosen language."
+        "title": "Cookies and statistics",
+        "text": "No ads, no tracking pixels, no third-party analytics. We count visits ourselves without cookies: which page was opened, which site the visit came from, the site language and the device type (phone, tablet or computer). IP addresses are not stored, and a visitor cannot be recognised from one day to the next. If your browser sends Do Not Track or Global Privacy Control, the visit is not counted at all. The site stores one technical cookie with your chosen language."
       },
       {
         "title": "How long",

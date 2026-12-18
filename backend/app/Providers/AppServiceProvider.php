@@ -16,6 +16,8 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        RateLimiter::for('hits', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
+
         RateLimiter::for('forms', fn (Request $request) => [
             Limit::perMinute(5)->by($request->ip()),
             Limit::perDay(40)->by($request->ip()),

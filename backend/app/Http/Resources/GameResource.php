@@ -79,6 +79,7 @@ class GameResource extends JsonResource
                 'name' => Locale::pick($h['name'] ?? null),
                 'note' => Locale::pick($h['note'] ?? null),
                 'image' => Media::sized($h['image'] ?? null, 640),
+                'secret' => (bool) ($h['secret'] ?? false),
             ])->values(),
             'facts' => collect($this->facts ?? [])->map(fn ($f) => [
                 'label' => Locale::pick($f['label'] ?? null),
