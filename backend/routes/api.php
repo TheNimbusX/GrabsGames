@@ -5,9 +5,13 @@ use App\Http\Controllers\Api\GameController;
 use App\Http\Controllers\Api\PostController;
 use App\Http\Controllers\Api\SiteController;
 use App\Http\Controllers\Api\SubscriptionController;
+use App\Http\Controllers\ImageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('site', [SiteController::class, 'show']);
+
+// Smaller WebP copies of uploaded images (see ImageController). nginx serves cached copies directly.
+Route::get('img/{width}/{path}', [ImageController::class, 'show'])->whereNumber('width')->where('path', '.+');
 Route::get('games', [GameController::class, 'index']);
 Route::get('games/{slug}', [GameController::class, 'show']);
 Route::get('posts', [PostController::class, 'index']);

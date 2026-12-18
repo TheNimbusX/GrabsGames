@@ -82,7 +82,7 @@ useHead(() => ({
               @mouseenter="activeSlide = i"
               @focus="activeSlide = i"
             >
-              <img v-if="g.logo" :src="g.logo" :alt="g.title" class="h-9 w-auto md:h-11">
+              <img v-if="g.logo" :src="g.logoSmall || g.logo" :alt="g.title" height="44" class="h-9 w-auto md:h-11">
               <span v-if="g.release" class="label-caps text-[0.65rem] text-cream/80">{{ g.release }}</span>
               <span v-if="i === activeSlide" :key="`bar-${activeSlide}`" class="hero__bar" aria-hidden="true" />
             </NuxtLink>

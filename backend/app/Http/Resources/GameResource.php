@@ -12,6 +12,11 @@ class GameResource extends JsonResource
 {
     public bool $full = false;
 
+    private static function isVideo(?string $path): bool
+    {
+        return $path !== null && preg_match('/\.(mp4|webm)$/i', $path) === 1;
+    }
+
     public function full(): static
     {
         $this->full = true;
@@ -33,7 +38,7 @@ class GameResource extends JsonResource
             'publisher' => $this->publisher ? [
                 'name' => $this->publisher,
                 'url' => $this->publisher_url,
-                'logo' => Media::url($this->publisher_logo),
+                'logo' => Media::sized($this->publisher_logo, 320),
             ] : null,
             'links' => array_filter([
                 'steam' => $this->steam_url,
@@ -41,12 +46,16 @@ class GameResource extends JsonResource
                 'discord' => $this->discord_url,
             ]),
             'logo' => Media::url($this->logo),
+            // Light copies for small places: hero chips, cards, posters.
+            'logoSmall' => Media::sized($this->logo, 320),
+            'logoMedium' => Media::sized($this->logo, 960),
             'cover' => Media::url($this->cover),
+            'coverMedium' => Media::sized($this->cover, 960),
             'heroImage' => Media::url($this->hero_image),
             'heroVideo' => Media::url($this->hero_video),
             'loops' => collect($this->loops ?? [])->map(fn ($l) => [
                 'src' => Media::url($l['src'] ?? null),
-                'poster' => Media::url($l['poster'] ?? null),
+                'poster' => Media::sized($l['poster'] ?? null, 960),
                 'caption' => Locale::pick($l['caption'] ?? null),
             ])->filter(fn ($l) => $l['src'])->values(),
         ];
@@ -57,17 +66,19 @@ class GameResource extends JsonResource
 
         return $base + [
             'description' => Locale::pick($this->description),
+            'logoLarge' => Media::sized($this->logo, 1280),
             'screenshots' => Media::urls($this->screenshots),
+            'screenshotThumbs' => array_values(array_map(fn ($p) => Media::sized($p, 640), $this->screenshots ?? [])),
             'features' => collect($this->features ?? [])->map(fn ($f) => [
                 'title' => Locale::pick($f['title'] ?? null),
                 'text' => Locale::pick($f['text'] ?? null),
-                'media' => Media::url($f['media'] ?? null),
+                'media' => self::isVideo($f['media'] ?? null) ? Media::url($f['media']) : Media::sized($f['media'] ?? null, 960),
             ])->values(),
             'highlightsTitle' => Locale::pick($this->highlights_title),
             'highlights' => collect($this->highlights ?? [])->map(fn ($h) => [
                 'name' => Locale::pick($h['name'] ?? null),
                 'note' => Locale::pick($h['note'] ?? null),
-                'image' => Media::url($h['image'] ?? null),
+                'image' => Media::sized($h['image'] ?? null, 640),
             ])->values(),
             'facts' => collect($this->facts ?? [])->map(fn ($f) => [
                 'label' => Locale::pick($f['label'] ?? null),

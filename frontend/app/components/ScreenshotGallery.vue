@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{ images: string[], title: string }>()
+const props = defineProps<{ images: string[], thumbs?: string[], title: string }>()
 const { t } = useI18n()
 
 const index = ref<number | null>(null)
@@ -62,7 +62,7 @@ onBeforeUnmount(() => {
     <ul class="gallery">
       <li v-for="(src, i) in images" :key="src" v-reveal.pop="(i % 4)" class="gallery__item" :class="`g${i % 6}`">
         <button type="button" class="size-full" :aria-label="t('lightbox.open', { n: i + 1 })" @click="open(i)">
-          <img :src="src" :alt="`${title}, ${i + 1}`" loading="lazy" decoding="async" class="size-full object-cover">
+          <img :src="thumbs?.[i] || src" :alt="`${title}, ${i + 1}`" loading="lazy" decoding="async" class="size-full object-cover">
         </button>
       </li>
     </ul>

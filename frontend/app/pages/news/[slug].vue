@@ -53,7 +53,7 @@ useSeoMeta({
 
     <div class="container-gg max-w-4xl">
       <div v-if="post.cover" class="cover">
-        <img :src="post.cover" :alt="post.title" class="size-full object-cover" fetchpriority="high">
+        <img :src="post.coverFull || post.cover" :alt="post.title" class="size-full object-cover" fetchpriority="high">
       </div>
       <!-- Body is HTML written by the studio in the admin panel. -->
       <!-- eslint-disable-next-line vue/no-v-html -->

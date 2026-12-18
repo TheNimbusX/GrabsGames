@@ -77,7 +77,7 @@ useHead(() => ({
         <h1 id="game-title" class="sr-only">
           {{ g.title }}
         </h1>
-        <img v-if="g.logo" :src="g.logo" :alt="g.title" class="ghero__logo intro intro--slam" style="--d: 150ms">
+        <img v-if="g.logo" :src="g.logoLarge || g.logo" :alt="g.title" class="ghero__logo intro intro--slam" style="--d: 150ms" fetchpriority="high">
 
         <div class="intro mt-6 flex flex-wrap items-center gap-3" style="--d: 400ms">
           <span v-if="g.release" class="tag"><span>{{ t('games.release') }}: {{ g.release }}</span></span>
@@ -126,7 +126,7 @@ useHead(() => ({
           </p>
         </div>
         <div v-if="g.heroVideo" v-reveal.wipe="1" class="media-frame aspect-video">
-          <LoopVideo :src="g.heroVideo" :poster="g.cover" :label="g.title" />
+          <LoopVideo :src="g.heroVideo" :poster="g.coverMedium || g.cover" :label="g.title" />
         </div>
       </div>
     </section>
@@ -200,7 +200,7 @@ useHead(() => ({
       <div class="container-gg">
         <SectionHeading id="gallery-title" index="05" :title="t('game.gallery')" />
         <div class="mt-12">
-          <ScreenshotGallery :images="g.screenshots" :title="g.title" />
+          <ScreenshotGallery :images="g.screenshots" :thumbs="g.screenshotThumbs" :title="g.title" />
         </div>
       </div>
     </section>

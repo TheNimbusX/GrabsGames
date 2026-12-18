@@ -45,7 +45,7 @@ tar -C frontend -cf - .output | ssh "$HOST" "set -e; cd $APP/frontend; rm -rf .o
 
 if [ "$MEDIA" = 1 ]; then
   echo "== upload media"
-  tar -C backend/storage/app/public --exclude=.gitignore -cf - . | ssh "$HOST" \
+  tar -C backend/storage/app/public --exclude=.gitignore --exclude=_cache -cf - . | ssh "$HOST" \
     "mkdir -p $APP/backend/storage/app/public && tar -x -C $APP/backend/storage/app/public --no-same-owner"
 fi
 

@@ -13,10 +13,10 @@ const to = computed(() => localePath(`/games/${props.game.slug}`))
       <LoopVideo
         v-if="game.heroVideo"
         :src="game.heroVideo"
-        :poster="game.cover"
+        :poster="game.coverMedium || game.cover"
         :controls="false"
       />
-      <img v-else-if="game.cover" :src="game.cover" alt="" loading="lazy" class="size-full object-cover">
+      <img v-else-if="game.cover" :src="game.coverMedium || game.cover" alt="" loading="lazy" class="size-full object-cover">
       <div class="card__shade" />
       <div class="speed-lines card__lines" style="--sx: 85%; --sy: 15%" />
     </NuxtLink>
@@ -27,7 +27,7 @@ const to = computed(() => localePath(`/games/${props.game.slug}`))
         <span v-if="game.genre" class="label-caps text-cream/85">{{ game.genre }}</span>
       </div>
 
-      <img v-if="game.logo" :src="game.logo" :alt="game.title" loading="lazy" class="card__logo">
+      <img v-if="game.logo" :src="game.logoMedium || game.logo" :alt="game.title" loading="lazy" class="card__logo">
       <h3 v-else class="display-lg">
         {{ game.title }}
       </h3>

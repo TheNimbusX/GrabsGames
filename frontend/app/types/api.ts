@@ -22,7 +22,10 @@ export interface GameBrief {
   publisher: Publisher | null
   links: { steam?: string, itch?: string, discord?: string }
   logo: string | null
+  logoSmall: string | null
+  logoMedium: string | null
   cover: string | null
+  coverMedium: string | null
   heroImage: string | null
   heroVideo: string | null
   loops: Loop[]
@@ -30,7 +33,9 @@ export interface GameBrief {
 
 export interface GameFull extends GameBrief {
   description: string | null
+  logoLarge: string | null
   screenshots: string[]
+  screenshotThumbs: string[]
   features: { title: string | null, text: string | null, media: string | null }[]
   highlightsTitle: string | null
   highlights: { name: string | null, note: string | null, image: string | null }[]
@@ -69,6 +74,7 @@ export interface PostBrief {
 }
 
 export interface PostFull extends PostBrief {
+  coverFull: string | null
   body: string | null
 }
 

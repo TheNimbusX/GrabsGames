@@ -27,7 +27,7 @@ class SiteController extends Controller
                 'name' => $profile->founder_name,
                 'role' => Locale::pick($profile->founder_role),
                 'bio' => Locale::pick($profile->founder_bio),
-                'photo' => Media::url($profile->founder_photo),
+                'photo' => Media::sized($profile->founder_photo, 640),
                 'facts' => collect($profile->founder_facts ?? [])->map(fn ($f) => [
                     'value' => Locale::pick($f['value'] ?? null),
                     'label' => Locale::pick($f['label'] ?? null),

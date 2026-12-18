@@ -10,7 +10,7 @@ const year = new Date().getFullYear()
     <div class="halftone pointer-events-none absolute -right-24 -top-24 size-96 rotate-12 opacity-30" aria-hidden="true" />
     <div class="container-gg relative grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
       <div>
-        <img src="/media/studio/logo-light.png" alt="Grab's Games" width="200" height="126" loading="lazy" class="h-16 w-auto">
+        <img src="/media/studio/logo-light.webp" alt="Grab's Games" width="200" height="126" loading="lazy" class="h-16 w-auto">
         <p class="mt-4 max-w-xs text-sm text-muted">
           {{ t('meta.description') }}
         </p>

@@ -25,7 +25,8 @@ class PostResource extends JsonResource
             'slug' => $this->slug,
             'title' => Locale::pick($this->title),
             'excerpt' => Locale::pick($this->excerpt),
-            'cover' => Media::url($this->cover),
+            'cover' => Media::sized($this->cover, 960),
+            'coverFull' => Media::url($this->cover),
             'publishedAt' => $this->published_at?->toIso8601String(),
             'game' => $this->game ? ['slug' => $this->game->slug, 'title' => $this->game->title] : null,
         ];

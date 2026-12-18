@@ -20,6 +20,22 @@ class Media
         return '/storage/'.ltrim(str_replace('\\', '/', $path), '/');
     }
 
+    /**
+     * URL of a smaller WebP copy (see ImageController). Static design files under / are returned as they are.
+     */
+    public static function sized(?string $path, int $width): ?string
+    {
+        if ($path === null || $path === '') {
+            return null;
+        }
+
+        if (Str::startsWith($path, ['http://', 'https://', '/'])) {
+            return $path;
+        }
+
+        return '/api/img/'.$width.'/'.ltrim(str_replace('\\', '/', $path), '/');
+    }
+
     /** @param  array<int, string>|null  $paths */
     public static function urls(?array $paths): array
     {

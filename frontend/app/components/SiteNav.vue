@@ -31,7 +31,7 @@ watch(open, (v) => {
   <header class="nav" :class="{ 'is-solid': scrolled || open }">
     <div class="container-gg flex h-16 items-center justify-between gap-6 md:h-20">
       <NuxtLink :to="localePath('/')" class="shrink-0" :aria-label="t('nav.home')">
-        <img src="/media/studio/logo-light.png" alt="Grab's Games" width="132" height="83" class="h-10 w-auto md:h-12">
+        <img src="/media/studio/logo-light.webp" alt="Grab's Games" width="132" height="83" class="h-10 w-auto md:h-12">
       </NuxtLink>
 
       <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
