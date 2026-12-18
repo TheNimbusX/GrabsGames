@@ -60,15 +60,15 @@ export default defineNuxtConfig({
     ],
   },
 
+  // Only the weights the design uses: every extra weight is another file per alphabet.
   fonts: {
     defaults: {
-      weights: [400, 500, 600, 700, 800, 900],
       subsets: ['latin', 'latin-ext', 'cyrillic'],
     },
     families: [
-      { name: 'Unbounded', provider: 'google' },
-      { name: 'Manrope', provider: 'google' },
-      { name: 'JetBrains Mono', provider: 'google' },
+      { name: 'Unbounded', provider: 'google', weights: [600, 700, 800, 900] },
+      { name: 'Manrope', provider: 'google', weights: [400, 500, 600, 700] },
+      { name: 'JetBrains Mono', provider: 'google', weights: [500, 600] },
     ],
   },
 

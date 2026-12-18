@@ -16,6 +16,7 @@ const g = computed(() => game.value!.data)
 const { data: site } = await useSite()
 const others = computed(() => (site.value?.games || []).filter(o => o.slug !== slug.value))
 const isNight = computed(() => g.value.theme === 'night')
+const art = computed(() => heroArtFor(g.value.slug, g.value.heroImage || g.value.cover))
 
 useSeoMeta({
   title: () => g.value.title,
@@ -48,15 +49,21 @@ useHead(() => ({
   <div :data-theme="g.theme" class="game-page">
     <!-- HERO -->
     <section class="ghero grain" aria-labelledby="game-title">
-      <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
-        <img
-          :src="g.heroImage || g.cover || ''"
-          alt=""
-          class="ghero__img calm size-full object-cover"
-          :class="{ pixelated: isNight }"
-          :style="{ objectPosition: isNight ? '68% 40%' : '55% 40%' }"
-          fetchpriority="high"
-        >
+      <div v-if="art" class="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <picture>
+          <source v-if="art.portrait" media="(orientation: portrait)" :srcset="art.portrait">
+          <source v-if="art.medium" media="(max-width: 1600px)" :srcset="art.medium">
+          <img
+            :src="art.src"
+            alt=""
+            :width="art.width"
+            :height="art.height"
+            class="ghero__img calm size-full object-cover"
+            :class="{ pixelated: art.pixel, 'has-portrait': !!art.portrait }"
+            :style="{ objectPosition: art.position || '50% 50%' }"
+            fetchpriority="high"
+          >
+        </picture>
       </div>
       <div class="ghero__shade" :class="{ 'is-light': !isNight }" aria-hidden="true" />
       <div class="speed-lines ghero__lines" style="--sx: 75%; --sy: 35%" aria-hidden="true" />
@@ -274,6 +281,12 @@ useHead(() => ({
   position: relative;
   overflow: hidden;
   isolation: isolate;
+}
+
+@media (orientation: portrait) {
+  .ghero__img.has-portrait {
+    object-position: 50% 40% !important;
+  }
 }
 
 .ghero__img {

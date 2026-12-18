@@ -76,3 +76,15 @@ export interface Paginated<T> {
   data: T[]
   meta: { current_page: number, last_page: number, total: number }
 }
+
+export interface HeroSlide {
+  src: string
+  /** Smaller copy for screens up to 1600 px wide. */
+  medium?: string
+  /** Tall crop for phones held upright: the hero only shows a narrow slice there. */
+  portrait?: string
+  width?: number
+  height?: number
+  pixel?: boolean
+  position?: string
+}

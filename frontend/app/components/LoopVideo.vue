@@ -15,7 +15,10 @@ const { t } = useI18n()
 const video = ref<HTMLVideoElement | null>(null)
 const playing = ref(false)
 const userPaused = ref(false)
+// The poster loads only when the clip comes close to the screen, so far-away clips cost nothing.
+const nearby = ref(false)
 let io: IntersectionObserver | null = null
+let near: IntersectionObserver | null = null
 
 async function play() {
   try {
@@ -48,10 +51,22 @@ onMounted(() => {
     if (entry?.isIntersecting && !userPaused.value) play()
     else pause()
   }, { threshold: 0.35 })
-  if (video.value) io.observe(video.value)
+  near = new IntersectionObserver(([entry]) => {
+    if (entry?.isIntersecting) {
+      nearby.value = true
+      near?.disconnect()
+    }
+  }, { rootMargin: '400px 0px' })
+  if (video.value) {
+    io.observe(video.value)
+    near.observe(video.value)
+  }
 })
 
-onBeforeUnmount(() => io?.disconnect())
+onBeforeUnmount(() => {
+  io?.disconnect()
+  near?.disconnect()
+})
 </script>
 
 <template>
@@ -61,7 +76,7 @@ onBeforeUnmount(() => io?.disconnect())
       class="size-full"
       :class="fit === 'cover' ? 'object-cover' : 'object-contain'"
       :src="props.src"
-      :poster="props.poster || undefined"
+      :poster="nearby ? props.poster || undefined : undefined"
       :aria-label="label"
       muted
       loop

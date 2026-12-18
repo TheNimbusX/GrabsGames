@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Paginated, PostBrief } from '~/types/api'
+import type { HeroSlide, Paginated, PostBrief } from '~/types/api'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -14,11 +14,7 @@ const posts = computed(() => news.value?.data || [])
 const publisher = computed(() => games.value.find(g => g.publisher)?.publisher || null)
 
 // Hero background: the key art of each game, cross-fading. Order follows the games list.
-const heroArt: Record<string, { src: string, pixel?: boolean, position?: string }> = {
-  'olympus-we-have-a-problem': { src: '/media/hero/owhap.webp', pixel: true, position: '68% 40%' },
-  'olympus-games': { src: '/media/hero/olympus-games.webp', position: '55% 40%' },
-}
-const slides = computed(() => games.value.map(g => heroArt[g.slug] || { src: g.heroImage || g.cover || '' }).filter(s => s.src))
+const slides = computed(() => games.value.map(g => heroArtFor(g.slug, g.heroImage || g.cover)).filter((s): s is HeroSlide => !!s))
 const activeSlide = ref(0)
 
 // Hero title from the admin: line 1 is the big white name, line 2 the gold subtitle.
