@@ -30,7 +30,8 @@
     "release": "Lanzamiento",
     "subscribe": "Avísame",
     "discord": "Únete al Discord",
-    "publisher": "Editado por {name}"
+    "publisher": "Editado por {name}",
+    "publishedBy": "Editado por"
   },
   "about": {
     "kicker": "Quién lo hace",
@@ -64,7 +65,7 @@
   "contact": {
     "kicker": "Contacto",
     "title": "Escribe al estudio",
-    "text": "Editoras, prensa, streamers, jugadores: Denis lee cada mensaje en persona.",
+    "text": "Prensa, streamers, jugadores: Denis lee cada mensaje en persona.",
     "name": "Nombre",
     "email": "Correo",
     "topic": "Tema",
@@ -83,7 +84,8 @@
     "rateLimit": "Demasiados mensajes seguidos. Descansa un momento y vuelve a intentarlo.",
     "required": "Este campo es obligatorio.",
     "invalidEmail": "Este correo no parece correcto.",
-    "tooShort": "Un poco más largo, por favor (mínimo 10 caracteres)."
+    "tooShort": "Un poco más largo, por favor (mínimo 10 caracteres).",
+    "publisherNote": "Ya trabajamos con la editora {name} y por ahora no estudiamos propuestas de otras editoras. Para todo lo demás, escríbenos."
   },
   "game": {
     "back": "Todos los juegos",

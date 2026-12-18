@@ -39,6 +39,8 @@ const to = computed(() => localePath(`/games/${props.game.slug}`))
         {{ game.tagline }}
       </p>
 
+      <PublisherBadge v-if="game.publisher" :publisher="game.publisher" size="sm" />
+
       <div class="mt-2 flex flex-wrap gap-4">
         <UiButton :to="to" icon="lucide:arrow-right">
           {{ t('games.explore') }}

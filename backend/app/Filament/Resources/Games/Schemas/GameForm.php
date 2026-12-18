@@ -35,7 +35,12 @@ class GameForm
                 TextInput::make('sort')->numeric()->default(0),
                 Toggle::make('is_published')->label('Published')->default(true),
                 TextInput::make('platforms')->placeholder('Windows (Steam)'),
-                TextInput::make('publisher')->placeholder('ForkLift Interactive'),
+                TextInput::make('publisher')->placeholder('Forklift Interactive'),
+            ]),
+            Section::make('Publisher')->columns(2)->collapsed()->schema([
+                TextInput::make('publisher_url')->label('Publisher website')->url(),
+                FileUpload::make('publisher_logo')->label('Publisher logo (dark logo, shown on a light plate)')
+                    ->disk('public')->directory('publishers')->image(),
             ]),
             Section::make('Texts')->schema([
                 T::tabs('Texts', [

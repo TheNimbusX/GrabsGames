@@ -11,6 +11,7 @@ const { data: news } = await useApi<Paginated<PostBrief>>('/api/posts', { query:
 const games = computed(() => site.value?.games || [])
 const demoUrl = computed(() => games.value.find(g => g.links.itch)?.links.itch)
 const posts = computed(() => news.value?.data || [])
+const publisher = computed(() => games.value.find(g => g.publisher)?.publisher || null)
 
 // Hero background: the key art of each game, cross-fading. Order follows the games list.
 const heroArt: Record<string, { src: string, pixel?: boolean, position?: string }> = {
@@ -173,6 +174,12 @@ useHead(() => ({
           <p v-reveal="2" class="mt-6 max-w-[40ch] text-lg text-cream/85">
             {{ t('contact.text') }}
           </p>
+          <div v-if="publisher" v-reveal="3" class="publisher-note">
+            <PublisherBadge :publisher="publisher" size="sm" :label="false" />
+            <p class="mt-3 text-sm leading-relaxed text-cream/85">
+              {{ t('contact.publisherNote', { name: publisher.name }) }}
+            </p>
+          </div>
           <div v-reveal.pop="3" class="mt-10">
             <p class="label-caps mb-4 text-muted">
               {{ t('footer.follow') }}
@@ -360,6 +367,14 @@ useHead(() => ({
   .news-grid.n2 { grid-template-columns: 1.3fr 1fr; }
   .news-grid.n3 { grid-template-columns: 1.3fr 1fr; grid-template-rows: auto auto; }
   .news-grid.n3 .news-grid__lead { grid-row: span 2; }
+}
+
+.publisher-note {
+  margin-top: 2rem;
+  max-width: 40ch;
+  padding: 1rem 1.1rem;
+  background: color-mix(in srgb, var(--color-night) 70%, transparent);
+  border-left: 4px solid #e6fe52;
 }
 
 .subscribe {

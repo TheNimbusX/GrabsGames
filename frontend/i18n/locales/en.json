@@ -30,7 +30,8 @@
     "release": "Release",
     "subscribe": "Get notified",
     "discord": "Join Discord",
-    "publisher": "Published by {name}"
+    "publisher": "Published by {name}",
+    "publishedBy": "Published by"
   },
   "about": {
     "kicker": "Who makes this",
@@ -64,7 +65,7 @@
   "contact": {
     "kicker": "Contact",
     "title": "Write to the studio",
-    "text": "Publishers, press, streamers, players: every message lands with Denis personally.",
+    "text": "Press, streamers, players: every message lands with Denis personally.",
     "name": "Name",
     "email": "Email",
     "topic": "Topic",
@@ -83,7 +84,8 @@
     "rateLimit": "Too many messages in a row. Take a short break and try again.",
     "required": "This field is required.",
     "invalidEmail": "This email does not look right.",
-    "tooShort": "A little longer, please (at least 10 characters)."
+    "tooShort": "A little longer, please (at least 10 characters).",
+    "publisherNote": "We already work with the publisher {name} and are not considering offers from other publishers right now. For anything else, write to us."
   },
   "game": {
     "back": "All games",

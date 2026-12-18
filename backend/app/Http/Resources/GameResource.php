@@ -30,7 +30,11 @@ class GameResource extends JsonResource
             'genre' => Locale::pick($this->genre),
             'release' => Locale::pick($this->release_label),
             'platforms' => $this->platforms,
-            'publisher' => $this->publisher,
+            'publisher' => $this->publisher ? [
+                'name' => $this->publisher,
+                'url' => $this->publisher_url,
+                'logo' => Media::url($this->publisher_logo),
+            ] : null,
             'links' => array_filter([
                 'steam' => $this->steam_url,
                 'itch' => $this->itch_url,

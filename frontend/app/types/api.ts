@@ -4,6 +4,12 @@ export interface Loop {
   caption: string | null
 }
 
+export interface Publisher {
+  name: string
+  url: string | null
+  logo: string | null
+}
+
 export interface GameBrief {
   slug: string
   title: string
@@ -13,7 +19,7 @@ export interface GameBrief {
   genre: string | null
   release: string | null
   platforms: string | null
-  publisher: string | null
+  publisher: Publisher | null
   links: { steam?: string, itch?: string, discord?: string }
   logo: string | null
   cover: string | null

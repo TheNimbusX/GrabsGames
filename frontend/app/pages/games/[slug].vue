@@ -37,7 +37,7 @@ useHead(() => ({
       'gamePlatform': g.value.platforms,
       'image': g.value.cover ? `${config.public.siteUrl}${g.value.cover}` : undefined,
       'author': { '@type': 'Organization', 'name': "Grab's Games" },
-      'publisher': g.value.publisher ? { '@type': 'Organization', 'name': g.value.publisher } : undefined,
+      'publisher': g.value.publisher ? { '@type': 'Organization', 'name': g.value.publisher.name, 'url': g.value.publisher.url || undefined } : undefined,
       'url': `${config.public.siteUrl}${localePath(`/games/${g.value.slug}`)}`,
     }),
   }],
@@ -75,7 +75,10 @@ useHead(() => ({
         <div class="intro mt-6 flex flex-wrap items-center gap-3" style="--d: 400ms">
           <span v-if="g.release" class="tag"><span>{{ t('games.release') }}: {{ g.release }}</span></span>
           <span v-if="g.genre" class="label-caps text-cream/85">{{ g.genre }}</span>
-          <span v-if="g.publisher" class="label-caps text-cream/85">· {{ t('games.publisher', { name: g.publisher }) }}</span>
+        </div>
+
+        <div v-if="g.publisher" class="intro mt-5" style="--d: 500ms">
+          <PublisherBadge :publisher="g.publisher" />
         </div>
 
         <p v-if="g.tagline" style="--d: 550ms" class="intro mt-5 max-w-[46ch] text-xl font-semibold text-cream md:text-2xl">
