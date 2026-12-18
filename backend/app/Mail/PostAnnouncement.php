@@ -16,6 +16,10 @@ class PostAnnouncement extends Mailable
 {
     use Queueable, SerializesModels;
 
+    public int $tries = 8;
+
+    public array $backoff = [60, 300, 900, 1800, 3600, 7200, 21600];
+
     public function __construct(public Post $post, public Subscriber $subscriber) {}
 
     public function envelope(): Envelope

@@ -72,7 +72,7 @@ class SiteApiTest extends TestCase
         ])->assertCreated();
 
         $this->assertDatabaseHas('contact_messages', ['email' => 'pub@example.com', 'locale' => 'es']);
-        Mail::assertSent(ContactReceived::class, fn ($m) => $m->hasTo('studio@example.com'));
+        Mail::assertQueued(ContactReceived::class, fn ($m) => $m->hasTo('studio@example.com'));
     }
 
     public function test_contact_form_validates_and_ignores_bots(): void
@@ -110,7 +110,7 @@ class SiteApiTest extends TestCase
         $this->assertSame('fan@example.com', $subscriber->email);
         $this->assertSame('ru', $subscriber->locale);
         $this->assertFalse($subscriber->isActive());
-        Mail::assertSent(ConfirmSubscription::class, fn ($m) => $m->hasTo('fan@example.com') && $m->locale === 'ru');
+        Mail::assertQueued(ConfirmSubscription::class, fn ($m) => $m->hasTo('fan@example.com') && $m->locale === 'ru');
 
         $this->get('/api/subscribe/confirm/'.$subscriber->token)
             ->assertRedirect('http://site.test/ru/subscription?status=confirmed');
