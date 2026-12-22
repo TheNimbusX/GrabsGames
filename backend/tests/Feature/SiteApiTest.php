@@ -5,8 +5,10 @@ namespace Tests\Feature;
 use App\Mail\ConfirmSubscription;
 use App\Mail\ContactReceived;
 use App\Models\ContactMessage;
+use App\Models\Game;
 use App\Models\Post;
 use App\Models\Subscriber;
+use Database\Seeders\ContentUpdate20261222;
 use Database\Seeders\SiteSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -40,6 +42,25 @@ class SiteApiTest extends TestCase
     public function test_unknown_locale_falls_back_to_english(): void
     {
         $this->getJson('/api/site?locale=de')->assertJsonPath('locale', 'en')->assertJsonPath('hero.title', "Grab's Games\nIndie games about Greek gods");
+    }
+
+    public function test_animated_scenes_are_filled_once_and_localised(): void
+    {
+        $this->getJson('/api/games/olympus-games')->assertOk()->assertJsonCount(0, 'data.scenes');
+
+        $this->seed(ContentUpdate20261222::class);
+        $this->getJson('/api/games/olympus-games?locale=ru')
+            ->assertJsonCount(6, 'data.scenes')
+            ->assertJsonPath('data.scenes.0.src', '/storage/games/olympus-games/scenes/last-sheep.mp4')
+            ->assertJsonPath('data.scenes.0.srcSmall', '/storage/games/olympus-games/scenes/last-sheep-small.mp4')
+            ->assertJsonPath('data.scenes.0.thumb', '/api/img/320/games/olympus-games/scenes/last-sheep.webp')
+            ->assertJsonPath('data.scenes.0.caption', 'Извини, эта овца занята.');
+
+        // Scenes edited in the admin survive a second run.
+        $game = Game::where('slug', 'olympus-games')->first();
+        $game->update(['scenes' => array_slice($game->scenes, 0, 2)]);
+        $this->seed(ContentUpdate20261222::class);
+        $this->getJson('/api/games/olympus-games')->assertJsonCount(2, 'data.scenes');
     }
 
     public function test_game_page_and_media_urls(): void

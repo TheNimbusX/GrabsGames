@@ -104,7 +104,10 @@
     "follow": "Follow the game",
     "classified": "Classified",
     "trailer": "Trailer",
-    "watchTrailer": "Watch the trailer"
+    "watchTrailer": "Watch the trailer",
+    "scenes": "Meanwhile on Olympus",
+    "scenesKicker": "Animated scenes",
+    "showScene": "Show scene {n}"
   },
   "lightbox": {
     "open": "Open screenshot {n}",

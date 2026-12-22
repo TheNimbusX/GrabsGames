@@ -71,6 +71,16 @@ class GameForm
                 FileUpload::make('presskit')->label('Press kit (zip)')->disk('public')->directory('games/presskit')
                     ->acceptedFileTypes(['application/zip', 'application/x-zip-compressed'])->maxSize(204800),
             ]),
+            Section::make('Animated scenes (reel on the game page, the first one is also on the home card)')->collapsed()->schema([
+                Repeater::make('scenes')->schema([
+                    FileUpload::make('src')->label('Video (mp4 loop, 1080p, no sound)')->disk('public')->directory('games/scenes')
+                        ->acceptedFileTypes(['video/mp4', 'video/webm'])->maxSize(30720)->required(),
+                    FileUpload::make('src_small')->label('Light copy for phones (optional)')->disk('public')->directory('games/scenes')
+                        ->acceptedFileTypes(['video/mp4', 'video/webm'])->maxSize(30720),
+                    FileUpload::make('poster')->label('First frame')->disk('public')->directory('games/scenes')->image()->required(),
+                    $localized('caption', 'Caption'),
+                ])->reorderable()->collapsible()->collapsed()->columns(1),
+            ]),
             Section::make('Video loops')->collapsed()->schema([
                 Repeater::make('loops')->schema([
                     FileUpload::make('src')->label('Video (mp4)')->disk('public')->directory('games/video')

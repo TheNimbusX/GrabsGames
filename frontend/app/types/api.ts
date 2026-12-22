@@ -4,6 +4,15 @@ export interface Loop {
   caption: string | null
 }
 
+export interface Scene {
+  src: string
+  srcSmall: string | null
+  poster: string | null
+  posterSmall: string | null
+  thumb: string | null
+  caption: string | null
+}
+
 export interface Publisher {
   name: string
   url: string | null
@@ -30,6 +39,7 @@ export interface GameBrief {
   heroVideo: string | null
   trailer: { src: string, poster: string | null } | null
   loops: Loop[]
+  scenes: Scene[]
 }
 
 export interface GameFull extends GameBrief {

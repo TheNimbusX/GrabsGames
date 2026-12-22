@@ -62,6 +62,14 @@ class GameResource extends JsonResource
                 'poster' => Media::sized($l['poster'] ?? null, 960),
                 'caption' => Locale::pick($l['caption'] ?? null),
             ])->filter(fn ($l) => $l['src'])->values(),
+            'scenes' => collect($this->scenes ?? [])->map(fn ($s) => [
+                'src' => Media::url($s['src'] ?? null),
+                'srcSmall' => Media::url($s['src_small'] ?? null),
+                'poster' => Media::sized($s['poster'] ?? null, 1280),
+                'posterSmall' => Media::sized($s['poster'] ?? null, 640),
+                'thumb' => Media::sized($s['poster'] ?? null, 320),
+                'caption' => Locale::pick($s['caption'] ?? null),
+            ])->filter(fn ($s) => $s['src'])->values(),
         ];
 
         if (! $this->full) {

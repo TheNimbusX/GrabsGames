@@ -144,6 +144,16 @@ useHead(() => ({
       </div>
     </section>
 
+    <!-- ANIMATED SCENES -->
+    <section v-if="g.scenes.length" class="section-gap pt-0" aria-labelledby="scenes-title">
+      <div class="container-gg">
+        <SectionHeading id="scenes-title" :kicker="t('game.scenesKicker')" :title="t('game.scenes')" />
+        <div v-reveal.pop="1" class="mt-12">
+          <SceneReel :scenes="g.scenes" :title="g.title" />
+        </div>
+      </div>
+    </section>
+
     <!-- FEATURES (zig-zag) -->
     <section v-if="g.features.length" class="features cut-top section-gap" aria-labelledby="features-title">
       <div class="container-gg relative pt-10">

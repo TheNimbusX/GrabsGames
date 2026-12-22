@@ -4,6 +4,8 @@ import type { GameBrief } from '~/types/api'
 const props = withDefaults(defineProps<{ game: GameBrief, size?: 'lg' | 'md' }>(), { size: 'md' })
 const { t } = useI18n()
 const localePath = useLocalePath()
+// An animated scene is livelier on the card than the menu loop; the light copy is enough at this size.
+const scene = computed(() => props.game.scenes[0])
 const to = computed(() => localePath(`/games/${props.game.slug}`))
 </script>
 
@@ -11,7 +13,13 @@ const to = computed(() => localePath(`/games/${props.game.slug}`))
   <article class="card lift" :data-theme="game.theme" :class="`card--${size}`">
     <NuxtLink :to="to" class="card__media" tabindex="-1" aria-hidden="true">
       <LoopVideo
-        v-if="game.heroVideo"
+        v-if="scene"
+        :src="scene.srcSmall || scene.src"
+        :poster="scene.posterSmall"
+        :controls="false"
+      />
+      <LoopVideo
+        v-else-if="game.heroVideo"
         :src="game.heroVideo"
         :poster="game.coverMedium || game.cover"
         :controls="false"

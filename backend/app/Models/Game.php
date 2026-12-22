@@ -21,6 +21,7 @@ class Game extends Model
             'release_label' => 'array',
             'screenshots' => 'array',
             'loops' => 'array',
+            'scenes' => 'array',
             'features' => 'array',
             'highlights_title' => 'array',
             'highlights' => 'array',

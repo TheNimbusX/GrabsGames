@@ -104,7 +104,10 @@
     "follow": "Sigue el juego",
     "classified": "Alto secreto",
     "trailer": "Tráiler",
-    "watchTrailer": "Ver el tráiler"
+    "watchTrailer": "Ver el tráiler",
+    "scenes": "Mientras tanto, en el Olimpo",
+    "scenesKicker": "Escenas animadas",
+    "showScene": "Ver escena {n}"
   },
   "lightbox": {
     "open": "Abrir captura {n}",
