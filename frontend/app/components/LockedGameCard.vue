@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// A game we have not announced yet: blurred art, a padlock and the genre, nothing else.
+// A game we have not announced yet: blurred art, a padlock, the genre and "???" for the date.
 // The blur is baked into the image file, so the sharp art is never sent to the browser.
 const { t } = useI18n()
 </script>
@@ -16,6 +16,10 @@ const { t } = useI18n()
       <h3 class="locked__genre">
         {{ t('games.lockedGenre') }}
       </h3>
+      <!-- Release date: not announced yet. -->
+      <p class="tag locked__date">
+        <span><span class="sr-only">{{ t('games.release') }}: </span>???</span>
+      </p>
     </div>
   </article>
 </template>
@@ -77,7 +81,7 @@ const { t } = useI18n()
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
   padding: 2rem 1.25rem;
   text-align: center;
 }
@@ -112,6 +116,11 @@ const { t } = useI18n()
   letter-spacing: -0.02em;
   text-transform: uppercase;
   text-shadow: 0 4px 0 rgba(7, 7, 14, 0.7);
+}
+
+.locked__date {
+  padding: 0.4rem 1.1rem;
+  font-size: clamp(0.9rem, 1.4vw, 1.1rem);
 }
 
 @keyframes locked-rattle {
