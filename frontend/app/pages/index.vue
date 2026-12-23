@@ -110,6 +110,9 @@ useHead(() => ({
           <div v-for="(g, i) in games" :key="g.slug" v-reveal.left="i * 2" :class="i === 0 ? 'md:col-span-7' : 'md:col-span-5 md:mt-28'">
             <GameCard :game="g" :size="i === 0 ? 'lg' : 'md'" />
           </div>
+          <div v-reveal="1" class="md:col-span-12 md:mt-6">
+            <LockedGameCard />
+          </div>
         </div>
       </div>
     </section>

@@ -32,7 +32,9 @@
     "subscribe": "Avísame",
     "discord": "Únete al Discord",
     "publisher": "Editado por {name}",
-    "publishedBy": "Editado por"
+    "publishedBy": "Editado por",
+    "lockedGenre": "Action roguelike",
+    "lockedLabel": "Juego sin anunciar"
   },
   "about": {
     "kicker": "Quién lo hace",

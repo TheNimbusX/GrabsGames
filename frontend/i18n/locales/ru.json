@@ -32,7 +32,9 @@
     "subscribe": "Узнать о выходе",
     "discord": "Наш Discord",
     "publisher": "Издатель: {name}",
-    "publishedBy": "Издатель"
+    "publishedBy": "Издатель",
+    "lockedGenre": "Action roguelike",
+    "lockedLabel": "Неанонсированная игра"
   },
   "about": {
     "kicker": "Кто это делает",

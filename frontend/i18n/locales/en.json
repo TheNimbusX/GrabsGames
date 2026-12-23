@@ -32,7 +32,9 @@
     "subscribe": "Get notified",
     "discord": "Join Discord",
     "publisher": "Published by {name}",
-    "publishedBy": "Published by"
+    "publishedBy": "Published by",
+    "lockedGenre": "Action roguelike",
+    "lockedLabel": "Unannounced game"
   },
   "about": {
     "kicker": "Who makes this",
