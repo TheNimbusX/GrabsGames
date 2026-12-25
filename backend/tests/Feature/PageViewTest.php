@@ -124,13 +124,15 @@ class PageViewTest extends TestCase
         $make = fn (string $letter, array $data) => Visit::create($data + ['visitor' => str_repeat($letter, 16), 'hosting' => 'Amazon.com, Inc.', 'locale' => 'en']
             + $home->only(['day', 'started_at', 'last_seen_at', 'entry_path', 'exit_path']));
         $bot = $make('a', ['seconds' => 3]);
-        $readers = [$make('b', ['seconds' => 40]), $make('c', ['clicks' => ['discord.gg']]), $make('d', ['locale' => 'ru'])];
+        // A crawler that walked on to the Russian pages.
+        $crawler = $make('e', ['locale' => 'ru', 'views' => 2]);
+        $readers = [$make('b', ['seconds' => 40]), $make('c', ['clicks' => ['discord.gg']]), $make('d', ['entry_path' => '/ru/news'])];
 
         $this->assertEqualsCanonicalizing([$home->id, ...array_column($readers, 'id')], Visit::guests()->pluck('id')->all());
 
         $this->actingAs(User::factory()->create());
-        Livewire::test(TrafficOverview::class)->assertSee('4 visits')->assertSee('bots hidden: 1');
-        Livewire::test(ListVisits::class)->assertCanSeeTableRecords([$home, ...$readers])->assertCanNotSeeTableRecords([$bot])
+        Livewire::test(TrafficOverview::class)->assertSee('4 visits')->assertSee('bots hidden: 2');
+        Livewire::test(ListVisits::class)->assertCanSeeTableRecords([$home, ...$readers])->assertCanNotSeeTableRecords([$bot, $crawler])
             ->filterTable('people', false)->assertCanSeeTableRecords([$home, ...$readers, $bot])
             ->mountTableAction('view', $bot)->assertMountedActionModalSee('Amazon.com, Inc.');
     }

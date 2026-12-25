@@ -33,7 +33,7 @@ class Visit extends Model
 
     /**
      * A visit from a data centre is a bot unless it behaves like a person behind a VPN: stays on a page, follows
-     * a link to another site, or reads in Russian (bots come with English browsers, Russian players with VPNs).
+     * a link to another site, or lands on a Russian page (the site sends Russian browsers there; many use a VPN).
      */
     public function scopePeople(Builder $query): Builder
     {
@@ -41,7 +41,8 @@ class Visit extends Model
             ->whereNull('hosting')
             ->orWhere('seconds', '>=', self::PERSON_SECONDS)
             ->orWhereNotNull('clicks')
-            ->orWhere('locale', 'ru'));
+            ->orWhere('entry_path', '/ru')
+            ->orWhere('entry_path', 'like', '/ru/%'));
     }
 
     public function pageViews(): HasMany
