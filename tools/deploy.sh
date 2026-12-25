@@ -28,11 +28,11 @@ if [ "$SETUP" = 1 ]; then
   echo "== server configs"
   scp -q deploy/nginx-grabsgames.conf "$HOST":/etc/nginx/sites-available/grabsgames
   scp -q deploy/php-fpm-grabsgames.conf "$HOST":/etc/php/8.5/fpm/pool.d/grabsgames.conf
-  scp -q deploy/grabsgames-web.service deploy/grabsgames-queue.service "$HOST":/etc/systemd/system/
+  scp -q deploy/grabsgames-web.service deploy/grabsgames-queue.service deploy/grabsgames-geo.service deploy/grabsgames-geo.timer "$HOST":/etc/systemd/system/
   scp -q deploy/env.production "$HOST":/tmp/grabsgames.env
   ssh "$HOST" "ln -sf /etc/nginx/sites-available/grabsgames /etc/nginx/sites-enabled/grabsgames \
     && rm -f /etc/nginx/sites-enabled/default && systemctl daemon-reload \
-    && systemctl enable grabsgames-web grabsgames-queue >/dev/null 2>&1 && systemctl restart php8.5-fpm"
+    && systemctl enable grabsgames-web grabsgames-queue grabsgames-geo.timer >/dev/null 2>&1 && systemctl restart php8.5-fpm"
 fi
 
 echo "== upload backend"

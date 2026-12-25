@@ -22,8 +22,34 @@ useSeoMeta({
   ogTitle: () => post.value.title,
   ogDescription: () => post.value.excerpt || '',
   ogType: 'article',
-  ogImage: () => (post.value.cover ? `${config.public.siteUrl}${post.value.cover}` : `${config.public.siteUrl}/media/share/default.jpg`),
   articlePublishedTime: () => post.value.publishedAt || undefined,
+  articleModifiedTime: () => post.value.updatedAt || undefined,
+})
+const shareImage = useShareImage(() => ({ slug: post.value.game?.slug, fallback: post.value.coverFull || post.value.cover, alt: post.value.title }))
+
+useJsonLd(() => {
+  const { siteUrl } = config.public
+  const url = `${siteUrl}${localePath(`/news/${post.value.slug}`)}`
+  return [
+    {
+      '@type': 'NewsArticle',
+      'headline': post.value.title,
+      'description': post.value.excerpt || undefined,
+      'image': [shareImage.value],
+      'datePublished': post.value.publishedAt || undefined,
+      'dateModified': post.value.updatedAt || post.value.publishedAt || undefined,
+      'inLanguage': locale.value,
+      'mainEntityOfPage': url,
+      'author': { '@id': `${siteUrl}/#studio` },
+      'publisher': { '@id': `${siteUrl}/#studio` },
+    },
+    breadcrumbs([
+      { name: "Grab's Games", url: `${siteUrl}${localePath('/')}` },
+      { name: t('news.title'), url: `${siteUrl}${localePath('/news')}` },
+      { name: post.value.title, url },
+    ]),
+    studioNode(siteUrl),
+  ]
 })
 </script>
 

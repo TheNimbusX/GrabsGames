@@ -1,7 +1,8 @@
 {
   "meta": {
     "tagline": "Estudio de videojuegos indie",
-    "description": "Grab's Games es un estudio indie que crea juegos ruidosos y míticos para PC: Olympus, We Have A Problem y Olympus Games.",
+    "homeTitle": "Grab's Games: estudio indie de videojuegos de Barcelona",
+    "description": "Estudio indie de Barcelona que crea juegos para PC sobre mitos griegos: el tower defense roguelite Olympus, We Have A Problem y el party game Olympus Games.",
     "location": "Barcelona, España"
   },
   "nav": {
@@ -49,7 +50,8 @@
     "back": "Volver a noticias",
     "more": "Cargar más",
     "pageTitle": "Noticias del estudio",
-    "pageText": "Lanzamientos, demos, actualizaciones e historias del desarrollo."
+    "pageText": "Lanzamientos, demos, actualizaciones e historias del desarrollo.",
+    "metaText": "Noticias del estudio indie Grab's Games: lanzamientos, demos y novedades de Olympus, We Have A Problem y Olympus Games."
   },
   "subscribe": {
     "kicker": "Newsletter",
@@ -109,7 +111,8 @@
     "watchTrailer": "Ver el tráiler",
     "scenes": "Mientras tanto, en el Olimpo",
     "scenesKicker": "Escenas animadas",
-    "showScene": "Ver escena {n}"
+    "showScene": "Ver escena {n}",
+    "faq": "Preguntas y respuestas"
   },
   "lightbox": {
     "open": "Abrir captura {n}",
@@ -149,7 +152,7 @@
   },
   "privacy": {
     "title": "Política de privacidad",
-    "updated": "Última actualización: 18 de diciembre de 2026",
+    "updated": "Última actualización: 25 de diciembre de 2026",
     "intro": "Esta web pertenece a Grab's Games (Denis Grab). Recogemos lo mínimo posible y nunca vendemos ni compartimos tus datos.",
     "sections": [
       {
@@ -166,7 +169,8 @@
       },
       {
         "title": "Cookies y estadísticas",
-        "text": "Sin anuncios, sin píxeles de seguimiento y sin analítica de terceros. Contamos las visitas nosotros mismos y sin cookies: qué página se abrió, desde qué web llegó la visita, el idioma del sitio y el tipo de dispositivo (móvil, tableta u ordenador). No guardamos direcciones IP y no es posible reconocer a un mismo visitante de un día para otro. Si tu navegador envía Do Not Track o Global Privacy Control, la visita no se cuenta. La web guarda una sola cookie técnica con el idioma elegido."
+        "text": "Sin publicidad, sin píxeles de seguimiento y sin analítica de terceros. Contamos las visitas nosotros mismos y sin cookies de seguimiento: cuándo y qué páginas se abren y cuánto tiempo están en pantalla, desde qué sitio llega la visita, qué enlaces a otros sitios se siguen, el idioma del sitio, el navegador, el sistema y el tipo de dispositivo. El país y la ciudad se buscan a partir de la dirección IP en una base de datos de nuestro propio servidor; la dirección no se guarda ni se envía a nadie, y no se puede reconocer a un visitante de un día para otro. Si tu navegador envía Do Not Track o Global Privacy Control, la visita no se cuenta. El sitio guarda una cookie técnica con el idioma elegido; los dispositivos del propio estudio tienen otra para quedar fuera de las estadísticas.",
+        "credit": "IP Geolocation by DB-IP"
       },
       {
         "title": "Cuánto tiempo",

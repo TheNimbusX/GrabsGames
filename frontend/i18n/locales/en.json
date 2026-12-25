@@ -1,7 +1,8 @@
 {
   "meta": {
     "tagline": "Indie game studio",
-    "description": "Grab's Games is an indie studio making loud, mythic games for PC: Olympus, We Have A Problem and Olympus Games.",
+    "homeTitle": "Grab's Games: indie game studio from Barcelona",
+    "description": "Indie studio from Barcelona making PC games about Greek myths: the roguelite tower defense Olympus, We Have A Problem and the party game Olympus Games.",
     "location": "Barcelona, Spain"
   },
   "nav": {
@@ -49,7 +50,8 @@
     "back": "Back to news",
     "more": "Load more",
     "pageTitle": "Studio news",
-    "pageText": "Releases, demos, updates and stories from development."
+    "pageText": "Releases, demos, updates and stories from development.",
+    "metaText": "News from the indie studio Grab's Games: releases, demos and updates of Olympus, We Have A Problem and Olympus Games."
   },
   "subscribe": {
     "kicker": "Newsletter",
@@ -109,7 +111,8 @@
     "watchTrailer": "Watch the trailer",
     "scenes": "Meanwhile on Olympus",
     "scenesKicker": "Animated scenes",
-    "showScene": "Show scene {n}"
+    "showScene": "Show scene {n}",
+    "faq": "Questions and answers"
   },
   "lightbox": {
     "open": "Open screenshot {n}",
@@ -149,7 +152,7 @@
   },
   "privacy": {
     "title": "Privacy policy",
-    "updated": "Last updated: 18 December 2026",
+    "updated": "Last updated: 25 December 2026",
     "intro": "This site belongs to Grab's Games (Denis Grab). We collect as little as possible and never sell or share your data.",
     "sections": [
       {
@@ -166,7 +169,8 @@
       },
       {
         "title": "Cookies and statistics",
-        "text": "No ads, no tracking pixels, no third-party analytics. We count visits ourselves without cookies: which page was opened, which site the visit came from, the site language and the device type (phone, tablet or computer). IP addresses are not stored, and a visitor cannot be recognised from one day to the next. If your browser sends Do Not Track or Global Privacy Control, the visit is not counted at all. The site stores one technical cookie with your chosen language."
+        "text": "No ads, no tracking pixels, no third-party analytics. We count visits ourselves, without tracking cookies: when and which pages were opened and for how long, which site the visit came from, which links to other sites were followed, the site language, the browser, the system and the device type. The country and city are looked up from the IP address in a database on our own server; the address itself is not stored or sent to anyone, and a visitor cannot be recognised from one day to the next. If your browser sends Do Not Track or Global Privacy Control, the visit is not counted at all. The site stores one technical cookie with your chosen language; the studio's own devices also get one that keeps them out of the statistics.",
+        "credit": "IP Geolocation by DB-IP"
       },
       {
         "title": "How long",

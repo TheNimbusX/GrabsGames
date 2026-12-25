@@ -40,6 +40,13 @@ class StudioProfileForm
                     $localized('label', 'Caption'),
                 ])->grid(2)->collapsible()->columnSpanFull(),
             ]),
+            Section::make('Search engines')
+                ->description('Google Search Console, Yandex Webmaster and Bing Webmaster ask to prove that the site is yours. Choose the "HTML tag" way there and paste the tag here.')
+                ->columns(3)->collapsed()->schema([
+                    TextInput::make('verify_google')->label('Google tag or code'),
+                    TextInput::make('verify_yandex')->label('Yandex tag or code'),
+                    TextInput::make('verify_bing')->label('Bing tag or code'),
+                ]),
             Section::make('Ticker line')->schema([
                 Repeater::make('ticker')->label('Items')->schema([
                     TextInput::make('en')->label('EN'),

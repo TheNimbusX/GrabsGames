@@ -52,7 +52,7 @@ class SubscriberResource extends Resource
                 TextColumn::make('created_at')->dateTime('d.m.Y H:i')->sortable(),
             ])
             ->filters([
-                Filter::make('active')->label('Confirmed only')->query(fn (Builder $q) => $q->whereNotNull('confirmed_at')->whereNull('unsubscribed_at'))->default(),
+                Filter::make('active')->label('Confirmed only')->query(fn (Builder $query) => $query->whereNotNull('confirmed_at')->whereNull('unsubscribed_at'))->default(),
             ])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }

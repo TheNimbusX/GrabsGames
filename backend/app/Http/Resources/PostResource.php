@@ -28,6 +28,7 @@ class PostResource extends JsonResource
             'cover' => Media::sized($this->cover, 960),
             'coverFull' => Media::url($this->cover),
             'publishedAt' => $this->published_at?->toIso8601String(),
+            'updatedAt' => $this->updated_at?->toIso8601String(),
             'game' => $this->game ? ['slug' => $this->game->slug, 'title' => $this->game->title] : null,
         ];
 

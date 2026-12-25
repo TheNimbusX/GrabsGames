@@ -2,15 +2,17 @@
 
 namespace App\Filament\Widgets;
 
-use App\Models\PageView;
+use App\Support\Traffic;
 use Filament\Widgets\ChartWidget;
-use Illuminate\Support\Carbon;
+use Filament\Widgets\Concerns\InteractsWithPageFilters;
 
 class VisitorsChart extends ChartWidget
 {
+    use InteractsWithPageFilters;
+
     protected static ?int $sort = 2;
 
-    protected ?string $heading = 'Visitors and page views, last 30 days';
+    protected ?string $heading = 'Visitors and page views by day';
 
     protected int|string|array $columnSpan = 'full';
 
@@ -23,17 +25,17 @@ class VisitorsChart extends ChartWidget
 
     protected function getData(): array
     {
-        $from = Carbon::today()->subDays(29);
-        $rows = PageView::query()
-            ->where('day', '>=', $from->toDateString())
-            ->selectRaw('day, COUNT(*) as views, COUNT(DISTINCT visitor) as visitors')
-            ->groupBy('day')
+        // One day is a dot, so "Today" still shows the last week for comparison.
+        $days = max(7, Traffic::days($this->pageFilters));
+        $rows = Traffic::visits($days)->toBase()
+            ->selectRaw('date(day) as d, SUM(views) as views, COUNT(DISTINCT visitor) as visitors')
+            ->groupBy('d')
             ->get()
-            ->keyBy(fn ($r) => Carbon::parse($r->day)->toDateString());
+            ->keyBy('d');
 
         $labels = $visitors = $views = [];
-        for ($i = 0; $i < 30; $i++) {
-            $d = $from->copy()->addDays($i);
+        for ($i = 0; $i < $days; $i++) {
+            $d = Traffic::from($days)->addDays($i);
             $labels[] = $d->format('d.m');
             $visitors[] = (int) ($rows[$d->toDateString()]->visitors ?? 0);
             $views[] = (int) ($rows[$d->toDateString()]->views ?? 0);

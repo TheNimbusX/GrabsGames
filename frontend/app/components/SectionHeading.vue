@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{ kicker?: string, title: string, index?: string, align?: 'left' | 'center', id?: string }>(), { align: 'left' })
+const props = withDefaults(defineProps<{ kicker?: string, title: string, index?: string, align?: 'left' | 'center', id?: string, as?: 'h1' | 'h2' }>(), { align: 'left', as: 'h2' })
 const words = computed(() => props.title.split(/\s+/).filter(Boolean))
 </script>
 
@@ -10,11 +10,11 @@ const words = computed(() => props.title.split(/\s+/).filter(Boolean))
       <span class="kicker-bar" aria-hidden="true" />
       {{ kicker }}
     </p>
-    <h2 :id="id" class="display-lg relative" :aria-label="title">
+    <component :is="as" :id="id" class="display-lg relative" :aria-label="title">
       <template v-for="(w, i) in words" :key="i">
         <span v-reveal.slam="i + 1" class="inline-block" aria-hidden="true">{{ w }}</span>{{ i < words.length - 1 ? ' ' : '' }}
       </template>
-    </h2>
+    </component>
   </div>
 </template>
 

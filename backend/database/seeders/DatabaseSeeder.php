@@ -18,6 +18,6 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        $this->call([SiteSeeder::class, ContentUpdate20261218::class, ContentUpdate20261219::class, ContentUpdate20261222::class]);
+        $this->call([SiteSeeder::class, ContentUpdate20261218::class, ContentUpdate20261219::class, ContentUpdate20261222::class, ContentUpdate20261225::class]);
     }
 }

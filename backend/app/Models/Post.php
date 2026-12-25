@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Jobs\SubmitToIndexNow;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -19,6 +20,11 @@ class Post extends Model
             'published_at' => 'datetime',
             'notified_at' => 'datetime',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(fn (Post $post) => $post->isPublished() && SubmitToIndexNow::report(['/', '/news', '/news/'.$post->slug]));
     }
 
     public function scopePublished(Builder $query): Builder

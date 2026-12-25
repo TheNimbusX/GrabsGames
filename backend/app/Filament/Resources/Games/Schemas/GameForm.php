@@ -105,6 +105,19 @@ class GameForm
                     Toggle::make('secret')->label('Classified: show a "secret" stamp (use an already blurred picture)'),
                 ])->reorderable()->collapsible()->grid(2),
             ]),
+            Section::make('Search engines')->collapsed()
+                ->description('What Google and Yandex show in results. {release} turns into the release label.')->schema([
+                    T::tabs('Search', [
+                        T::text('seo_title', 'Title (up to about 60 characters)'),
+                        T::textarea('seo_description', 'Description (up to about 160 characters)', 3),
+                    ]),
+                ]),
+            Section::make('Questions and answers')->collapsed()->schema([
+                Repeater::make('faq')->hiddenLabel()->schema([
+                    $localized('question', 'Question'),
+                    $localized('answer', 'Answer', true),
+                ])->reorderable()->collapsible(),
+            ]),
             Section::make('Fact sheet')->collapsed()->schema([
                 Repeater::make('facts')->schema([
                     $localized('label', 'Label'),

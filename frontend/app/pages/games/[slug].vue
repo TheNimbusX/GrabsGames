@@ -2,7 +2,7 @@
 import type { GameFull } from '~/types/api'
 
 const route = useRoute()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const config = useRuntimeConfig()
 const slug = computed(() => String(route.params.slug))
@@ -18,31 +18,62 @@ const others = computed(() => (site.value?.games || []).filter(o => o.slug !== s
 const isNight = computed(() => g.value.theme === 'night')
 const art = computed(() => heroArtFor(g.value.slug, g.value.heroImage || g.value.cover))
 
-useSeoMeta({
-  title: () => g.value.title,
-  description: () => g.value.summary || g.value.tagline || '',
-  ogTitle: () => g.value.title,
-  ogDescription: () => g.value.tagline || '',
-  ogImage: () => (g.value.cover ? `${config.public.siteUrl}${g.value.cover}` : `${config.public.siteUrl}/media/share/default.jpg`),
-})
+const seoTitle = computed(() => g.value.seoTitle || g.value.title)
+const seoDescription = computed(() => g.value.seoDescription || g.value.summary || g.value.tagline || '')
 
-useHead(() => ({
-  script: [{
-    type: 'application/ld+json',
-    innerHTML: JSON.stringify({
-      '@context': 'https://schema.org',
+useSeoMeta({
+  title: () => seoTitle.value,
+  // The search title already uses up the room Google shows, so the studio name is left to the site name above it.
+  titleTemplate: g.value.seoTitle ? null : undefined,
+  description: () => seoDescription.value,
+  ogTitle: () => seoTitle.value,
+  ogDescription: () => seoDescription.value,
+})
+const shareImage = useShareImage(() => ({ slug: g.value.slug, fallback: g.value.cover, alt: g.value.title }))
+
+useJsonLd(() => {
+  const { siteUrl } = config.public
+  const url = `${siteUrl}${localePath(`/games/${g.value.slug}`)}`
+  const trailer = g.value.trailer
+  return [
+    {
       '@type': 'VideoGame',
+      '@id': `${url}#game`,
       'name': g.value.title,
-      'description': g.value.summary,
-      'genre': g.value.genre,
-      'gamePlatform': g.value.platforms,
-      'image': g.value.cover ? `${config.public.siteUrl}${g.value.cover}` : undefined,
-      'author': { '@type': 'Organization', 'name': "Grab's Games" },
-      'publisher': g.value.publisher ? { '@type': 'Organization', 'name': g.value.publisher.name, 'url': g.value.publisher.url || undefined } : undefined,
-      'url': `${config.public.siteUrl}${localePath(`/games/${g.value.slug}`)}`,
-    }),
-  }],
-}))
+      'url': url,
+      'description': g.value.summary || seoDescription.value,
+      'image': [shareImage.value, ...g.value.screenshots.slice(0, 5).map(src => siteUrl + src)],
+      'genre': g.value.genre || undefined,
+      'gamePlatform': 'PC',
+      'operatingSystem': 'Windows',
+      'applicationCategory': 'Game',
+      'inLanguage': ['en', 'ru', 'es'].includes(locale.value) ? locale.value : undefined,
+      'author': { '@id': `${siteUrl}/#studio` },
+      'publisher': g.value.publisher
+        ? { '@type': 'Organization', 'name': g.value.publisher.name, 'url': g.value.publisher.url || undefined }
+        : { '@id': `${siteUrl}/#studio` },
+      'sameAs': [g.value.links.steam, g.value.links.itch].filter(Boolean),
+      'trailer': trailer?.poster && trailer.uploadedAt
+        ? {
+            '@type': 'VideoObject',
+            'name': `${g.value.title}: ${t('game.trailer')}`,
+            'description': seoDescription.value,
+            'thumbnailUrl': siteUrl + trailer.poster,
+            'contentUrl': siteUrl + trailer.src,
+            'uploadDate': trailer.uploadedAt,
+          }
+        : undefined,
+    },
+    ...(g.value.faq.length
+      ? [{
+          '@type': 'FAQPage',
+          'mainEntity': g.value.faq.map(f => ({ '@type': 'Question', 'name': f.question, 'acceptedAnswer': { '@type': 'Answer', 'text': f.answer } })),
+        }]
+      : []),
+    breadcrumbs([{ name: "Grab's Games", url: `${siteUrl}${localePath('/')}` }, { name: g.value.title, url }]),
+    studioNode(siteUrl),
+  ]
+})
 </script>
 
 <template>
@@ -259,6 +290,14 @@ useHead(() => ({
             </UiButton>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- QUESTIONS -->
+    <section v-if="g.faq.length" class="section-gap pb-0" aria-labelledby="faq-title">
+      <div class="container-gg grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+        <SectionHeading id="faq-title" index="07" :title="t('game.faq')" />
+        <FaqList :items="g.faq" />
       </div>
     </section>
 

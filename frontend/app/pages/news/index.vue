@@ -25,8 +25,11 @@ async function more() {
 
 useSeoMeta({
   title: () => t('news.pageTitle'),
-  description: () => t('news.pageText'),
+  description: () => t('news.metaText'),
+  ogTitle: () => t('news.pageTitle'),
+  ogDescription: () => t('news.metaText'),
 })
+useShareImage(() => ({ alt: "Grab's Games" }))
 </script>
 
 <template>
@@ -34,7 +37,7 @@ useSeoMeta({
     <section class="relative overflow-hidden pb-12 pt-36 md:pt-44">
       <div class="speed-lines absolute inset-0 opacity-60" style="--sx: 80%; --sy: 20%" aria-hidden="true" />
       <div class="container-gg relative">
-        <SectionHeading :kicker="t('news.kicker')" :title="t('news.pageTitle')" />
+        <SectionHeading :kicker="t('news.kicker')" :title="t('news.pageTitle')" as="h1" />
         <p v-reveal="2" class="mt-5 max-w-[48ch] text-lg text-cream/80">
           {{ t('news.pageText') }}
         </p>

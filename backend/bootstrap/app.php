@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->api(prepend: [SetRequestLocale::class]);
+        // Set by the admin panel, read by the API, which does not decrypt cookies.
+        $middleware->encryptCookies(except: [\App\Support\OwnDevices::COOKIE]);
         // The site sits behind the Nuxt proxy locally and nginx on the VPS.
         $middleware->trustProxies(at: ['127.0.0.1', '::1']);
     })

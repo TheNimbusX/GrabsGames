@@ -35,6 +35,11 @@ class SiteController extends Controller
             ],
             'ticker' => collect($profile->ticker ?? [])->map(fn ($t) => Locale::pick($t))->filter()->values(),
             'socials' => SocialLink::visible()->get(['platform', 'label', 'url']),
+            'verification' => array_filter([
+                'google' => $profile->verify_google,
+                'yandex' => $profile->verify_yandex,
+                'bing' => $profile->verify_bing,
+            ]) ?: null,
             'games' => GameResource::collection(Game::published()->get()),
         ]);
     }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HeroSlide, Paginated, PostBrief } from '~/types/api'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const config = useRuntimeConfig()
 
@@ -25,28 +25,50 @@ const titleParts = computed(() => {
 })
 
 useSeoMeta({
+  title: () => t('meta.homeTitle'),
+  titleTemplate: null,
   description: () => t('meta.description'),
-  ogTitle: () => `GrabsGames · ${t('meta.tagline')}`,
+  ogTitle: () => t('meta.homeTitle'),
   ogDescription: () => t('meta.description'),
-  ogImage: `${config.public.siteUrl}/media/share/default.jpg`,
+  // Codes from the search consoles, pasted in the admin (Studio profile, Search engines).
+  googleSiteVerification: () => site.value?.verification?.google,
+  yandexVerification: () => site.value?.verification?.yandex,
 })
-
 useHead(() => ({
-  script: [{
-    type: 'application/ld+json',
-    innerHTML: JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      'name': "Grab's Games",
-      'alternateName': 'GrabsGames',
-      'url': config.public.siteUrl,
-      'logo': `${config.public.siteUrl}/media/studio/logo-glow.png`,
-      'founder': site.value?.founder.name ? { '@type': 'Person', 'name': site.value.founder.name } : undefined,
-      'address': { '@type': 'PostalAddress', 'addressLocality': 'Barcelona', 'addressCountry': 'ES' },
-      'sameAs': (site.value?.socials || []).map(s => s.url),
-    }),
-  }],
+  meta: site.value?.verification?.bing ? [{ name: 'msvalidate.01', content: site.value.verification.bing }] : [],
 }))
+useShareImage(() => ({ alt: "Grab's Games" }))
+
+useJsonLd(() => {
+  const { siteUrl } = config.public
+  return [
+    studioNode(siteUrl, {
+      description: t('meta.description'),
+      founder: site.value?.founder.name ? { '@type': 'Person', 'name': site.value.founder.name, 'jobTitle': site.value.founder.role || undefined } : undefined,
+      address: { '@type': 'PostalAddress', 'addressLocality': 'Barcelona', 'addressCountry': 'ES' },
+      sameAs: (site.value?.socials || []).map(s => s.url),
+    }),
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      'name': "Grab's Games",
+      'alternateName': ['GrabsGames', 'Grabs Games'],
+      'url': siteUrl,
+      'inLanguage': locale.value,
+      'publisher': { '@id': `${siteUrl}/#studio` },
+    },
+    {
+      '@type': 'ItemList',
+      'name': t('games.title'),
+      'itemListElement': games.value.map((g, i) => ({
+        '@type': 'ListItem',
+        'position': i + 1,
+        'name': g.title,
+        'url': `${siteUrl}${localePath(`/games/${g.slug}`)}`,
+      })),
+    },
+  ]
+})
 </script>
 
 <template>

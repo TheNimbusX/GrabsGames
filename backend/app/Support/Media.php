@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Media
@@ -40,5 +42,13 @@ class Media
     public static function urls(?array $paths): array
     {
         return array_values(array_filter(array_map(fn ($p) => self::url($p), $paths ?? [])));
+    }
+
+    /** When an uploaded file was last changed (search engines ask for the date of a video). */
+    public static function modifiedAt(?string $path): ?string
+    {
+        $disk = Storage::disk('public');
+
+        return $path && $disk->exists($path) ? Carbon::createFromTimestampUTC($disk->lastModified($path))->toIso8601String() : null;
     }
 }

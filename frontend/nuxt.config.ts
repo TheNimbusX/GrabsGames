@@ -80,7 +80,8 @@ export default defineNuxtConfig({
 
   sitemap: {
     sources: ['/__sitemap__/urls'],
-    exclude: ['/subscription', '/ru/subscription', '/es/subscription'],
+    // Pages marked noindex.
+    exclude: ['/subscription', '/ru/subscription', '/es/subscription', '/privacy', '/ru/privacy', '/es/privacy'],
   },
 
   // The browser snapshots the old page and blends it into the new one when it is ready: no blank frames,

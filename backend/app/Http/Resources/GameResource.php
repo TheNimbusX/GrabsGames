@@ -17,6 +17,14 @@ class GameResource extends JsonResource
         return $path !== null && preg_match('/\.(mp4|webm)$/i', $path) === 1;
     }
 
+    /** Search texts may mention {release}, so the date lives in one place. */
+    private function withRelease(?array $text): ?string
+    {
+        $value = Locale::pick($text);
+
+        return $value === null ? null : str_replace('{release}', (string) Locale::pick($this->release_label), $value);
+    }
+
     public function full(): static
     {
         $this->full = true;
@@ -56,6 +64,7 @@ class GameResource extends JsonResource
             'trailer' => $this->trailer ? [
                 'src' => Media::url($this->trailer),
                 'poster' => Media::sized($this->trailer_poster, 1280),
+                'uploadedAt' => Media::modifiedAt($this->trailer),
             ] : null,
             'loops' => collect($this->loops ?? [])->map(fn ($l) => [
                 'src' => Media::url($l['src'] ?? null),
@@ -98,6 +107,13 @@ class GameResource extends JsonResource
                 'value' => Locale::pick($f['value'] ?? null),
             ])->values(),
             'presskit' => Media::url($this->presskit),
+            'seoTitle' => $this->withRelease($this->seo_title),
+            'seoDescription' => $this->withRelease($this->seo_description),
+            'faq' => collect($this->faq ?? [])->map(fn ($f) => [
+                'question' => $this->withRelease($f['question'] ?? null),
+                'answer' => $this->withRelease($f['answer'] ?? null),
+            ])->filter(fn ($f) => $f['question'] && $f['answer'])->values(),
+            'updatedAt' => $this->updated_at?->toIso8601String(),
         ];
     }
 }

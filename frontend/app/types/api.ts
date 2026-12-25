@@ -37,7 +37,7 @@ export interface GameBrief {
   coverMedium: string | null
   heroImage: string | null
   heroVideo: string | null
-  trailer: { src: string, poster: string | null } | null
+  trailer: { src: string, poster: string | null, uploadedAt: string | null } | null
   loops: Loop[]
   scenes: Scene[]
 }
@@ -52,6 +52,10 @@ export interface GameFull extends GameBrief {
   highlights: { name: string | null, note: string | null, image: string | null, secret?: boolean }[]
   facts: { label: string | null, value: string | null }[]
   presskit: string | null
+  seoTitle: string | null
+  seoDescription: string | null
+  faq: { question: string, answer: string }[]
+  updatedAt: string | null
 }
 
 export interface SocialLink {
@@ -72,6 +76,7 @@ export interface SiteData {
   }
   ticker: string[]
   socials: SocialLink[]
+  verification: { google?: string, yandex?: string, bing?: string } | null
   games: GameBrief[]
 }
 
@@ -81,6 +86,7 @@ export interface PostBrief {
   excerpt: string | null
   cover: string | null
   publishedAt: string | null
+  updatedAt: string | null
   game: { slug: string, title: string } | null
 }
 

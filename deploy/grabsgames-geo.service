@@ -1,0 +1,12 @@
+# /etc/systemd/system/grabsgames-geo.service
+[Unit]
+Description=GrabsGames: refresh the city database of the visit statistics (DB-IP City Lite)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=grabs
+WorkingDirectory=/var/www/grabsgames/backend
+ExecStart=/usr/bin/php artisan geo:update
+Nice=10

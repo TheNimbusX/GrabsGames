@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Jobs\SubmitToIndexNow;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -26,7 +27,15 @@ class Game extends Model
             'highlights_title' => 'array',
             'highlights' => 'array',
             'facts' => 'array',
+            'seo_title' => 'array',
+            'seo_description' => 'array',
+            'faq' => 'array',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(fn (Game $game) => $game->is_published && SubmitToIndexNow::report(['/', '/games/'.$game->slug]));
     }
 
     public function scopePublished(Builder $query): Builder

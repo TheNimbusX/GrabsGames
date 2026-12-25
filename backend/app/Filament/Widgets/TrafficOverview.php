@@ -2,61 +2,53 @@
 
 namespace App\Filament\Widgets;
 
-use App\Models\PageView;
+use App\Models\Visit;
+use App\Support\Traffic;
+use Filament\Widgets\Concerns\InteractsWithPageFilters;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Support\Carbon;
 
 class TrafficOverview extends StatsOverviewWidget
 {
+    use InteractsWithPageFilters;
+
     protected static ?int $sort = 1;
 
     protected ?string $heading = 'Site traffic';
 
-    protected ?string $description = 'Counted without cookies. Bots and Do Not Track visitors are left out.';
+    protected ?string $description = 'Without your own devices, bots and visitors who send Do Not Track.';
 
     protected function getStats(): array
     {
-        $today = Carbon::today();
-        $daily = $this->dailyVisitors(14);
+        $days = Traffic::days($this->pageFilters);
+        $period = $days === 1 ? 'today' : Traffic::PERIODS[(string) $days];
+        $visits = fn () => Traffic::visits($days);
+        $count = $visits()->count();
+        $yesterday = Visit::guests()->whereDate('day', Carbon::yesterday()->toDateString());
 
         return [
-            Stat::make('Visitors today', $this->visitors($today, $today))
-                ->description('Yesterday: '.$this->visitors($today->copy()->subDay(), $today->copy()->subDay()))
-                ->chart($daily)
+            Stat::make('On the site now', Traffic::visitors(Visit::guests()->where('last_seen_at', '>=', now()->subMinutes(5))))
+                ->description('Last 5 minutes'),
+            Stat::make('Visitors today', Traffic::visitors(Traffic::visits(1)))
+                ->description('Yesterday: '.Traffic::visitors($yesterday))
+                ->chart($this->dailyVisitors(14))
                 ->color('primary'),
-            Stat::make('Visitors, 7 days', $this->visitors($today->copy()->subDays(6), $today)),
-            Stat::make('Visitors, 30 days', $this->visitors($today->copy()->subDays(29), $today)),
-            Stat::make('Page views, 30 days', PageView::where('day', '>=', $today->copy()->subDays(29))->count()),
+            Stat::make("Visitors, $period", Traffic::visitors($visits()))
+                ->description("$count visits, ".(int) $visits()->sum('views').' page views'),
+            Stat::make("Time on site, $period", Traffic::duration((int) round((float) $visits()->where('seconds', '>', 0)->avg('seconds'))))
+                ->description($count ? round($visits()->sum('views') / $count, 1).' pages per visit' : 'Average per visit'),
         ];
-    }
-
-    /** Unique visitors summed per day (the daily salt makes cross-day uniques impossible by design). */
-    private function visitors(Carbon $from, Carbon $to): int
-    {
-        return (int) PageView::query()
-            ->whereBetween('day', [$from->toDateString(), $to->toDateString()])
-            ->selectRaw('day, COUNT(DISTINCT visitor) as v')
-            ->groupBy('day')
-            ->get()
-            ->sum('v');
     }
 
     /** @return array<int, int> */
     private function dailyVisitors(int $days): array
     {
-        $rows = PageView::query()
-            ->where('day', '>=', Carbon::today()->subDays($days - 1)->toDateString())
-            ->selectRaw('day, COUNT(DISTINCT visitor) as v')
-            ->groupBy('day')
-            ->pluck('v', 'day');
+        $rows = Traffic::visits($days)->toBase()->selectRaw('date(day) as d, COUNT(DISTINCT visitor) as v')->groupBy('d')->pluck('v', 'd');
 
-        $out = [];
-        for ($i = $days - 1; $i >= 0; $i--) {
-            $d = Carbon::today()->subDays($i)->toDateString();
-            $out[] = (int) ($rows[$d] ?? $rows[$d.' 00:00:00'] ?? 0);
-        }
-
-        return $out;
+        return array_map(
+            fn (int $ago) => (int) ($rows[Carbon::today()->subDays($ago)->toDateString()] ?? 0),
+            range($days - 1, 0),
+        );
     }
 }
