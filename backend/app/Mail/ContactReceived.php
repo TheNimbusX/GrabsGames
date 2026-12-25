@@ -27,12 +27,17 @@ class ContactReceived extends Mailable implements ShouldQueue
     {
         return new Envelope(
             replyTo: [new Address($this->contact->email, $this->contact->name)],
-            subject: '[GrabsGames] '.ucfirst($this->contact->topic).': '.$this->contact->name,
+            subject: '[GrabsGames] '.__('mail.contact.topics.'.$this->contact->topic).': '.$this->contact->name,
         );
     }
 
     public function content(): Content
     {
-        return new Content(markdown: 'mail.contact-received');
+        return new Content(view: 'mail.contact-received', text: 'mail.plain', with: ['lines' => [
+            __('mail.contact.topic').': '.__('mail.contact.topics.'.$this->contact->topic),
+            $this->contact->name.' <'.$this->contact->email.'>',
+            $this->contact->message,
+            __('mail.contact.hint'),
+        ]]);
     }
 }

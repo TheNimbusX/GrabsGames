@@ -29,3 +29,5 @@ Route::middleware('throttle:forms')->group(function () {
 
 Route::get('subscribe/confirm/{token}', [SubscriptionController::class, 'confirm']);
 Route::get('unsubscribe/{token}', [SubscriptionController::class, 'unsubscribe']);
+// One-click unsubscribe of the mail apps (RFC 8058): they send a POST to the List-Unsubscribe address.
+Route::post('unsubscribe/{token}', [SubscriptionController::class, 'unsubscribe']);

@@ -36,7 +36,7 @@ class ContactController extends Controller
 
         if ($to = config('site.contact_mail_to')) {
             try {
-                Mail::to($to)->send(new ContactReceived($message));
+                Mail::to($to)->locale(config('site.owner_locale'))->send(new ContactReceived($message));
             } catch (\Throwable $e) {
                 // The message is saved in the admin panel even if mail delivery fails.
                 Log::error('Contact mail failed: '.$e->getMessage());

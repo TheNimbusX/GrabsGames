@@ -49,6 +49,14 @@ http://127.0.0.1:8000/admin. Логин и пароль задаются в `bac
 Письма локально не отправляются, а пишутся в `backend/storage/logs/laravel.log`.
 Адрес, куда приходят заявки: `CONTACT_MAIL_TO` в `backend/.env`.
 
+## Письма
+
+Все письма сайта собраны на одном шаблоне `backend/resources/views/components/letter.blade.php` (части: `letter/text`, `letter/button`, `letter/panel`), тексты лежат в `backend/lang/*/mail.php`. Тема `studio`, `night` или `games` меняет шапку и цвет кнопки; новость берёт тему своей игры.
+
+- Посмотреть письмо: `php artisan mail:sample letter --file=letter.html` (виды: `letter`, `confirm`, `post`, `contact`; `--locale=en|ru|es`).
+- Отправить образец на один адрес: `php artisan mail:sample post --to=you@example.com`. В базу ничего не пишется.
+- Шапки, карточки игр, края кнопок и значки рисует `python tools/mail_art.py` в `frontend/public/media/mail`. Для новой игры добавьте туда карточку, иначе в письме будет её обложка.
+
 ## Арт игр
 
 `npm run assets` (`tools/import_assets.py`) берёт арт, скриншоты и видео из папок игр

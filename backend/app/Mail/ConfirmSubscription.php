@@ -29,8 +29,11 @@ class ConfirmSubscription extends Mailable implements ShouldQueue
 
     public function content(): Content
     {
-        return new Content(markdown: 'mail.confirm-subscription', with: [
-            'url' => $this->subscriber->confirmUrl(),
+        $url = $this->subscriber->confirmUrl();
+
+        return new Content(view: 'mail.confirm-subscription', text: 'mail.plain', with: [
+            'url' => $url,
+            'lines' => [__('mail.confirm.title'), __('mail.confirm.text'), __('mail.confirm.button').': '.$url, __('mail.confirm.ignore')],
         ]);
     }
 }
