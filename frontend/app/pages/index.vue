@@ -32,10 +32,12 @@ useSeoMeta({
   ogDescription: () => t('meta.description'),
   // Codes from the search consoles, pasted in the admin (Studio profile, Search engines).
   googleSiteVerification: () => site.value?.verification?.google,
-  yandexVerification: () => site.value?.verification?.yandex,
 })
 useHead(() => ({
-  meta: site.value?.verification?.bing ? [{ name: 'msvalidate.01', content: site.value.verification.bing }] : [],
+  meta: [
+    { name: 'yandex-verification', content: site.value?.verification?.yandex },
+    { name: 'msvalidate.01', content: site.value?.verification?.bing },
+  ].filter(m => m.content),
 }))
 useShareImage(() => ({ alt: "Grab's Games" }))
 
