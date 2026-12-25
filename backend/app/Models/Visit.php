@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Visit extends Model
 {
+    private const PERSON_SECONDS = 15;
+
     public $timestamps = false;
 
     protected $guarded = ['id'];
@@ -23,10 +25,23 @@ class Visit extends Model
         ];
     }
 
-    /** Everyone except the studio itself. */
+    /** Everyone except the studio itself and bots. */
     public function scopeGuests(Builder $query): Builder
     {
-        return $query->where('is_own', false);
+        return $query->where('is_own', false)->people();
+    }
+
+    /**
+     * A visit from a data centre is a bot unless it behaves like a person behind a VPN: stays on a page, follows
+     * a link to another site, or reads in Russian (bots come with English browsers, Russian players with VPNs).
+     */
+    public function scopePeople(Builder $query): Builder
+    {
+        return $query->where(fn (Builder $query) => $query
+            ->whereNull('hosting')
+            ->orWhere('seconds', '>=', self::PERSON_SECONDS)
+            ->orWhereNotNull('clicks')
+            ->orWhere('locale', 'ru'));
     }
 
     public function pageViews(): HasMany

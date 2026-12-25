@@ -6,7 +6,7 @@ use App\Models\Visit;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 
-/** Shared queries of the dashboard widgets: the studio's own visits are always left out. */
+/** Shared queries of the dashboard widgets: the studio's own visits and bots are always left out. */
 class Traffic
 {
     public const TIMEZONE = 'Europe/Madrid';

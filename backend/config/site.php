@@ -5,6 +5,7 @@ return [
     'default_locale' => 'en',
     'frontend_url' => rtrim(env('FRONTEND_URL', 'http://localhost:3000'), '/'),
     'geo_database' => env('GEO_DATABASE', storage_path('app/geo/dbip-city.mmdb')),
+    'network_database' => env('NETWORK_DATABASE', storage_path('app/geo/dbip-asn.mmdb')),
     // Public by design: the same value is served at /<key>.txt (frontend/public) to prove the site is ours.
     'indexnow_key' => env('INDEXNOW_KEY', 'f89c36e14c4fe9a136bb8554f0a90a69'),
     'contact_mail_to' => env('CONTACT_MAIL_TO'),

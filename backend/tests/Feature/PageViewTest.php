@@ -10,6 +10,7 @@ use App\Filament\Widgets\VisitorsChart;
 use App\Models\PageView;
 use App\Models\User;
 use App\Models\Visit;
+use App\Support\DataCentre;
 use App\Support\Geo;
 use App\Support\OwnDevices;
 use App\Support\Traffic;
@@ -99,6 +100,39 @@ class PageViewTest extends TestCase
         $this->assertStringContainsString('United States', $visit->place());
         $this->assertStringNotContainsString('8.8.8.8', json_encode([$visit->toArray(), PageView::sole()->toArray()]));
         $this->assertSame(['country' => null, 'region' => null, 'city' => null], Geo::lookup('192.168.1.10'));
+    }
+
+    public function test_data_centres_are_told_from_ordinary_networks(): void
+    {
+        foreach ([[16509, 'Amazon.com, Inc.'], [16276, 'OVH SAS'], [133499, 'HostRoyale Technologies Pvt Ltd'], [212238, 'Datacamp Limited'], [200350, 'Yandex.Cloud LLC']] as [$number, $name]) {
+            $this->assertTrue(DataCentre::is($number, $name), $name);
+        }
+        // Cloudflare carries iCloud Private Relay, the rest are home and phone providers.
+        foreach ([[13335, 'Cloudflare, Inc.'], [12479, 'Orange Espagne SA'], [12430, 'VODAFONE ESPANA S.A.U.'], [8359, 'MTS PJSC'], [7922, 'Comcast Cable Communications, LLC']] as [$number, $name]) {
+            $this->assertFalse(DataCentre::is($number, $name), $name);
+        }
+        $this->assertNull(DataCentre::of('192.168.1.10'));
+        if (is_file(Geo::networkPath())) {
+            $this->assertSame('Google LLC', DataCentre::of('8.8.8.8'));
+        }
+    }
+
+    public function test_bots_from_data_centres_are_hidden_and_people_behind_a_vpn_are_not(): void
+    {
+        $this->hit('/');
+        $home = Visit::sole();
+        $make = fn (string $letter, array $data) => Visit::create($data + ['visitor' => str_repeat($letter, 16), 'hosting' => 'Amazon.com, Inc.', 'locale' => 'en']
+            + $home->only(['day', 'started_at', 'last_seen_at', 'entry_path', 'exit_path']));
+        $bot = $make('a', ['seconds' => 3]);
+        $readers = [$make('b', ['seconds' => 40]), $make('c', ['clicks' => ['discord.gg']]), $make('d', ['locale' => 'ru'])];
+
+        $this->assertEqualsCanonicalizing([$home->id, ...array_column($readers, 'id')], Visit::guests()->pluck('id')->all());
+
+        $this->actingAs(User::factory()->create());
+        Livewire::test(TrafficOverview::class)->assertSee('4 visits')->assertSee('bots hidden: 1');
+        Livewire::test(ListVisits::class)->assertCanSeeTableRecords([$home, ...$readers])->assertCanNotSeeTableRecords([$bot])
+            ->filterTable('people', false)->assertCanSeeTableRecords([$home, ...$readers, $bot])
+            ->mountTableAction('view', $bot)->assertMountedActionModalSee('Amazon.com, Inc.');
     }
 
     public function test_the_studio_is_not_counted(): void

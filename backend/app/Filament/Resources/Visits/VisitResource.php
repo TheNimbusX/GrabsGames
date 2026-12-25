@@ -59,6 +59,8 @@ class VisitResource extends Resource
                     ->description(fn (Visit $r) => $r->city
                         ? implode(', ', array_unique(array_filter([$r->region !== $r->city ? $r->region : null, $r->countryName()])))
                         : null)
+                    ->tooltip(fn (Visit $r) => $r->hosting ? "Through a data centre: $r->hosting" : null)
+                    ->icon(fn (Visit $r) => $r->hosting ? Heroicon::OutlinedServerStack : null)
                     ->searchable(['city', 'region']),
                 TextColumn::make('from')->label('Came from')->state(fn (Visit $r) => $r->from())->placeholder('Direct')->badge()->color('gray'),
                 TextColumn::make('browser')->label('Device')
@@ -84,6 +86,7 @@ class VisitResource extends Resource
                     ->when($data['until'] ?? null, fn (Builder $query, string $d) => $query->whereDate('day', '<=', $d))),
                 Filter::make('engaged')->label('Stayed: 2 pages or 10 seconds')->query(fn (Builder $query) => $query->where(fn (Builder $query) => $query->where('views', '>', 1)->orWhere('seconds', '>=', 10))),
                 Filter::make('guests')->label('Without us')->query(fn (Builder $query) => $query->where('is_own', false))->default(),
+                Filter::make('people')->label('Without bots')->query(fn (Builder $query) => $query->people())->default(),
             ])
             ->recordActions([ViewAction::make()->modalHeading(fn (Visit $r) => $r->place() ?? 'Visit')])
             ->recordAction('view');
@@ -99,6 +102,7 @@ class VisitResource extends Resource
                 TextEntry::make('from')->label('Came from')->state(fn (Visit $r) => $r->from())->placeholder('Direct'),
                 TextEntry::make('browser')->label('Device')->state(fn (Visit $r) => implode(' · ', array_filter([$r->device, $r->os, $r->browser])))->placeholder('Unknown'),
                 TextEntry::make('clicks')->label('Followed links to')->badge()->placeholder('None'),
+                TextEntry::make('hosting')->label('Through a data centre (VPN or bot)')->columnSpanFull()->visible(fn (Visit $r) => (bool) $r->hosting),
             ]),
             ViewEntry::make('pages')->view('filament.visit-pages')->columnSpanFull(),
         ]);

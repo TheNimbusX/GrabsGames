@@ -16,7 +16,7 @@ class VisitRecorder
 
     private const MAX_CLICKS = 30;
 
-    /** @param  array<string, mixed>  $about  place, device, browser, os */
+    /** @param  array<string, mixed>  $about  place, hosting, browser, os */
     public static function view(PageView $view, array $about, Carbon $at, bool $own = false): Visit
     {
         $visit = self::current($view->visitor, $at);

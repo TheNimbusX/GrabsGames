@@ -14,7 +14,7 @@ class ListVisits extends ListRecords
 
     protected Width|string|null $maxContentWidth = Width::Full;
 
-    protected ?string $subheading = 'Everyone who opened the site, newest first. Click a row to see the pages. Times are for Barcelona.';
+    protected ?string $subheading = 'Everyone who opened the site, newest first. Click a row to see the pages. Times are for Barcelona. Bots from data centres are hidden: turn off "Without bots" in the filters to see them.';
 
     protected function getHeaderActions(): array
     {

@@ -80,8 +80,11 @@ bash tools/deploy.sh --media    # плюс арт, видео и пресс-ки
 ## Статистика посещений
 
 Считаем сами, без отслеживающих cookie и без IP в базе (`HitController`, `VisitRecorder`). Город берётся из локальной
-базы DB-IP City Lite (`backend/storage/app/geo/dbip-city.mmdb`, в git не хранится), на сервере её раз в месяц
-обновляет таймер `grabsgames-geo.timer`. Обновить сразу или скачать себе: `php artisan geo:update`.
+базы DB-IP City Lite, владелец сети из DB-IP ASN Lite (`backend/storage/app/geo/*.mmdb`, в git не хранятся), на сервере
+их раз в месяц обновляет таймер `grabsgames-geo.timer`. Обновить сразу или скачать себе: `php artisan geo:update`.
+
+Боты: заход из дата-центра (`DataCentre`) скрыт, если посетитель не провёл на сайте 15 секунд, не перешёл по внешней
+ссылке и читал не по-русски (так остаются люди с VPN). Скрытые видны в **Visits**, если снять фильтр «Without bots».
 
 Себя не считаем: браузер, в котором открывали админку, и вся его домашняя сеть пропускаются. Для другого телефона
 или коллеги один раз открыть https://grabsgames.fun/api/ignore-me (`?undo=1`, чтобы считать снова).

@@ -169,7 +169,7 @@
       },
       {
         "title": "Cookies and statistics",
-        "text": "No ads, no tracking pixels, no third-party analytics. We count visits ourselves, without tracking cookies: when and which pages were opened and for how long, which site the visit came from, which links to other sites were followed, the site language, the browser, the system and the device type. The country and city are looked up from the IP address in a database on our own server; the address itself is not stored or sent to anyone, and a visitor cannot be recognised from one day to the next. If your browser sends Do Not Track or Global Privacy Control, the visit is not counted at all. The site stores one technical cookie with your chosen language; the studio's own devices also get one that keeps them out of the statistics.",
+        "text": "No ads, no tracking pixels, no third-party analytics. We count visits ourselves, without tracking cookies: when and which pages were opened and for how long, which site the visit came from, which links to other sites were followed, the site language, the browser, the system and the device type. The country, the city and whether the visit came through a data centre (that is how we leave bots out) are looked up from the IP address in databases on our own server; the address itself is not stored or sent to anyone, and a visitor cannot be recognised from one day to the next. If your browser sends Do Not Track or Global Privacy Control, the visit is not counted at all. The site stores one technical cookie with your chosen language; the studio's own devices also get one that keeps them out of the statistics.",
         "credit": "IP Geolocation by DB-IP"
       },
       {

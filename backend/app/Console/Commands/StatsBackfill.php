@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\PageView;
+use App\Support\DataCentre;
 use App\Support\Geo;
 use App\Support\UserAgent;
 use App\Support\VisitRecorder;
@@ -56,6 +57,7 @@ class StatsBackfill extends Command
 
             if (! $dryRun) {
                 VisitRecorder::view($view, Geo::lookup($hit['ip'] ?? null) + [
+                    'hosting' => DataCentre::of($hit['ip'] ?? null),
                     'browser' => $hit ? UserAgent::browser($hit['ua']) : null,
                     'os' => $hit ? UserAgent::system($hit['ua']) : null,
                 ], $at, $isOwn);

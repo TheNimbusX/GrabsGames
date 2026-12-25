@@ -25,6 +25,7 @@ class TrafficOverview extends StatsOverviewWidget
         $period = $days === 1 ? 'today' : Traffic::PERIODS[(string) $days];
         $visits = fn () => Traffic::visits($days);
         $count = $visits()->count();
+        $bots = Visit::where('is_own', false)->where('day', '>=', Traffic::from($days)->toDateString())->count() - $count;
         $yesterday = Visit::guests()->whereDate('day', Carbon::yesterday()->toDateString());
 
         return [
@@ -35,7 +36,7 @@ class TrafficOverview extends StatsOverviewWidget
                 ->chart($this->dailyVisitors(14))
                 ->color('primary'),
             Stat::make("Visitors, $period", Traffic::visitors($visits()))
-                ->description("$count visits, ".(int) $visits()->sum('views').' page views'),
+                ->description("$count visits, ".(int) $visits()->sum('views').' page views'.($bots ? ", bots hidden: $bots" : '')),
             Stat::make("Time on site, $period", Traffic::duration((int) round((float) $visits()->where('seconds', '>', 0)->avg('seconds'))))
                 ->description($count ? round($visits()->sum('views') / $count, 1).' pages per visit' : 'Average per visit'),
         ];

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\PageView;
+use App\Support\DataCentre;
 use App\Support\Geo;
 use App\Support\OwnDevices;
 use App\Support\UserAgent;
@@ -15,7 +16,7 @@ use Illuminate\Support\Str;
 
 /**
  * Counts visits without tracking cookies and without storing personal data: the IP address is used to look up
- * the city in a local database and to build a daily hash, then it is dropped.
+ * the city and the network in local databases and to build a daily hash, then it is dropped.
  * Bots, the studio's own devices and visitors who send Do Not Track or Global Privacy Control are not counted.
  */
 class HitController extends Controller
@@ -48,6 +49,7 @@ class HitController extends Controller
                 'device' => $this->device((int) $request->input('w', 0)),
                 'visitor' => $visitor,
             ]), Geo::lookup($request->ip()) + [
+                'hosting' => DataCentre::of($request->ip()),
                 'browser' => UserAgent::browser($ua),
                 'os' => UserAgent::system($ua),
             ], $now),
